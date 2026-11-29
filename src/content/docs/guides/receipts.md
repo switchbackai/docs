@@ -10,14 +10,15 @@ The Receipt is the distilled, cited record that holds the intent, constraints, d
 
 ## How a Receipt is created
 
-Here's how a Receipt is produced: 
+Here's how a Receipt is produced:
 
-1. The client on your laptop sends session streams to Switchbak. 
+1. The client on your laptop sends session streams to Switchbak.
 2. Each stream goes to the Audit Service. It returns a Verdict (pass / review / fail) and Findings (fix, ask, undecided, claim). This step is per Session, not per PR.
-3. Switchbak links and attributes a Changeset to the Sessions that produced it; several sessions can feed one Changeset. 
-4. The Receipt is built from the audits of the attributed sessions, persisted, then shown in the Switchbak UI and on the GitHub check. 
+3. Switchbak links and attributes a Changeset to the Sessions that produced it; several sessions can feed one Changeset.
+4. The Receipt is built from the audits of the attributed sessions, persisted, then shown in the Switchbak UI and on the GitHub check.
 
 ## Receipt on a GitHub PR
+
 On each push to a pull request in a connected repository, the Switchbak App
 writes a Receipt in two places: a check run named `🧾 Receipt`, and one comment
 that it edits on each push. The comment is short:
@@ -74,3 +75,20 @@ signs in first and then sees the Receipt. A person who is not a member sees no
 Receipt.
 
 ![The Receipt page on app.switchbak.dev: the intent, the findings, the checks to settle and the provenance of the session](../start-here/get-started/receipt.png)
+
+## Experimental sections
+
+Some parts of a Receipt come from the Audit: the Verdict, the findings and
+blast radius, and the decisions behind a change.
+
+We check each of these against labelled sessions before we show it as fact.
+Until a section passes that check, it carries an **Experimental** label and a
+"Not checked yet" link to this page. Read it as a lead to look into, not a
+verdict on the work. When a section passes, the label goes away. A section can
+also stay hidden until it's ready.
+
+Counts built from the Audit stay hidden until they pass a stricter check:
+the failed-Audit and false-claim counts on your workspace's health, its
+repositories and areas, and your profile; the claims that didn't hold; what
+you had to redirect; and the quality of your agents compared. A count repeats
+each error and can name a person, so it never carries the Experimental label.
