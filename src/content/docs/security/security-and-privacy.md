@@ -1,16 +1,16 @@
 ---
 title: Where your data goes
-description: What the Switchbak client reads and sends, what the warehouse masks, where each copy of a session is held, and what erase removes.
+description: What the Switchbak client reads and sends, what the client and the warehouse mask, where each copy of a session is held, and what erase removes.
 slug: data-notice
 sidebar:
   label: "Security & Privacy"
   order: 1
 ---
 
-Switchbak sends the session files of your AI coding agents to your organization's warehouse. This notice names what the client reads, what it sends, what the warehouse masks, where each copy is held, and what erase removes. It describes what the software does. The privacy policy and the terms are separate documents.
+Switchbak sends the session files of your AI coding agents to your organization's warehouse. This notice names what the client reads, what it sends, what it masks, where each copy is held, and what erase removes. It describes what the software does. The privacy policy and the terms are separate documents.
 
-1. [On your Mac](#1-on-your-mac): what the client reads, sends and keeps.
-2. [Where a session goes](#2-where-a-session-goes): the warehouse, what it masks, the Audit Service, GitHub and the backups.
+1. [On your Mac](#1-on-your-mac): what the client reads, masks and keeps.
+2. [Where a session goes](#2-where-a-session-goes): the warehouse, the Audit Service, GitHub and the backups.
 3. [Erase](#3-erase): what erase removes, and what stays.
 
 ## 1. On your Mac
@@ -35,7 +35,30 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - Telemetry. The client sends none of its own.
 - Traces of its own requests, unless `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` was set in the shell that ran setup. Then each request sends a span to that address.
 
-The client sends a secret in a session file as it is. The warehouse masks it when the upload arrives. [Secrets](#secrets) names what it masks.
+### Secrets
+
+The client masks each secret that it finds before any byte leaves your Mac. It writes `*` over the secret, at the same length. It masks the session files, and the host name and checkout table that it sends with them. The checkout table holds the directory and the remote URLs of each checkout. The client removes the user name and password from each remote URL. The warehouse masks each upload again with the same rules. The rules are in `$(brew --prefix)/share/switchbak/mask/rules.json`.
+
+The client and the warehouse mask:
+
+- AWS access keys and AWS secret access keys.
+- Google Cloud API keys.
+- Private key blocks.
+- JSON Web Tokens and bearer tokens.
+- GitHub tokens.
+- Anthropic and OpenAI API keys.
+- Slack tokens and Slack webhook URLs.
+- `NAME=value` assignments whose upper-case name contains `SECRET`, `TOKEN`, `PASSWORD`, `PASSWD`, `API_KEY`, `APIKEY`, `PRIVATE_KEY` or `CREDENTIAL`.
+
+They do not mask:
+
+- Email addresses.
+- Names of people.
+- Free text that matches none of the kinds above, for example a password that you type into a prompt as a word.
+
+Masking does not find every secret, so keep secrets out of your sessions.
+
+To turn off one kind of masking on your Mac, name it in `~/.config/switchbak/unmask.conf`. The names are `aws_access_key`, `aws_secret_key`, `gcp_api_key`, `private_key`, `jwt`, `bearer`, `github_token`, `anthropic_key`, `openai_key`, `slack_token`, `slack_webhook` and `env_secret`. `switchbak status` prints an `unmasked` line with the names that you turned off.
 
 ### What stays on your Mac
 
@@ -71,29 +94,6 @@ The admins of your organization see each join on the members page. An admin can 
 
 A person who joins a team from an organization of their own moves into the organization of the team. Their sessions of the last 24 hours go to the warehouse of the team, and each member of the team can read them. The move starts only when the person presses Approve. Their earlier organization is retired. Its other sessions stay in it, and the team cannot read them. Switchbak erases it 7 days after the move. Its Receipt links on pull requests stop opening at the move, because the earlier organization has no members. The backups that hold it expire 30 days after the erase.
 
-### Secrets
-
-The client does not mask secrets. The warehouse masks each secret that it finds when an upload arrives, before it stores the upload. It writes `*` over the secret, at the same length. It masks the session files, the host name and checkout table that the client sends with them, and the agent's description of a session. The checkout table holds the directory and the remote URLs of each checkout. The client removes the user name and password from each remote URL before it sends them.
-
-The warehouse masks:
-
-- AWS access keys and AWS secret access keys.
-- Google Cloud API keys.
-- Private key blocks.
-- JSON Web Tokens and bearer tokens.
-- GitHub tokens.
-- Anthropic and OpenAI API keys.
-- Slack tokens and Slack webhook URLs.
-- `NAME=value` assignments whose upper-case name contains `SECRET`, `TOKEN`, `PASSWORD`, `PASSWD`, `API_KEY`, `APIKEY`, `PRIVATE_KEY` or `CREDENTIAL`.
-
-It does not mask:
-
-- Email addresses.
-- Names of people.
-- Free text that matches none of the kinds above, for example a password that you type into a prompt as a word.
-
-Masking does not find every secret, so keep secrets out of your sessions.
-
 ### The Audit Service
 
 The warehouse sends each upload to the Audit Service, which reads the session and answers with a verdict and findings. A session that ended more than one day before you first logged in is stored and not sent, until you run `switchbak audit <path>` for it. The exception is up to five of your newest sessions that ended in the 14 days before your first login: the warehouse sends them, so that your workspace shows Audits on the first day.
@@ -117,4 +117,4 @@ These stay:
 - The record that an upload happened: which file, which byte range, when. The bytes are gone.
 - The id of your installation, the time of its first and last upload, and the client version of the last. Switchbak counts installations with them.
 - Your user and your organization. A removal by an admin, or a revoke by the operator of your organization, signs you out and keeps the record of you.
-- The backups until they expire, and the Receipts on GitHub.
+- The backups until they expire, and the Receipts on GitHub. The link of such a Receipt to `app.switchbak.dev` stops opening.

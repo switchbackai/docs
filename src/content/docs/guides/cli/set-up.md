@@ -61,7 +61,7 @@ Run `switchbak configure` to change them.
 
 If setup can't find any agent or any root, it shows you a checklist so you can pick by hand. It then starts two background services (macOS launch agents): one uploads your sessions, the other keeps track of your checkouts. Your uploads start right away. They don't need GitHub.
 
-Switchbak masks the secrets it finds in your sessions when they reach the server.
+Switchbak masks the secrets it finds in your sessions before they leave your Mac. [Secrets](../../security/security-and-privacy.md#secrets) names what it masks and what it does not.
 
 ### Change your agents and folders
 
