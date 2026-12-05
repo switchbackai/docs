@@ -1,18 +1,22 @@
 ---
 title: Manage the CLI
-description: Pause uploads, upgrade, erase a session, log out, log back in when your access ends, and remove the CLI from your Mac.
+description: Keep a session on your Mac, upgrade, remove a session from the server, log out, log back in when your access ends, and remove the CLI from your Mac.
 sidebar:
   order: 3
 ---
 
-## Pause and resume uploads
+## Keep a session on your Mac
 
 ```bash
-switchbak pause      # stop sending sessions
-switchbak resume     # start again
+switchbak ignore <path>     # send nothing more of this session
+switchbak ignore            # list the sessions you ignored
 ```
 
-While uploads are paused, the background service keeps running but sends nothing.
+`<path>` is a session file on your Mac. The background service sends nothing more of that file, also after a restart. `switchbak check` shows it as `ignore`.
+
+Switchbak sends a session soon after your agent writes it, so part of it may already be on the server. If it is, ignore says so. To remove what was sent, ask a workspace Admin to erase the session.
+
+`switchbak pause`, `resume` and `erase` are gone. If you upgrade while uploads are paused, the sessions written during the pause stay on your Mac as ignored sessions, and uploads start again for the others.
 
 ## Upgrade
 
@@ -24,11 +28,7 @@ The background service restarts itself on the new version.
 
 ## Erase a session
 
-```bash
-switchbak erase <path>
-```
-
-`<path>` is a session file on your Mac. Switchbak erases the whole session that file belongs to, from every copy your organization's data has on the server. Any later upload of the same file is refused. Running erase again on the same file tells you it's "already erased".
+The CLI doesn't erase sessions. To remove a session from the server, ask a workspace Admin. Erase removes the whole session from every copy your organization's data has on the server, and any later upload of the same file is refused. To stop sending a session, run [`switchbak ignore`](#keep-a-session-on-your-mac).
 
 Erase doesn't reach backups until they expire, and it can't change Receipts already posted on GitHub. See [Erase](../../security/security-and-privacy.md#3-erase) for the details.
 
@@ -70,7 +70,7 @@ brew uninstall switchbak
 
 Uninstall asks you to confirm, then stops the background services, signs this Mac out, and removes the keychain items, the logs in `~/Library/Logs`, and `~/.config/switchbak`. Add `-keep-config` to keep your settings for a later install, or `-yes` to skip the question.
 
-Uninstall doesn't erase any sessions from the server. If you want them gone, run `switchbak erase` on each one first.
+Uninstall doesn't erase any sessions from the server. If you want them gone, ask a workspace Admin.
 
 To stop the background services but keep everything else, run `switchbak teardown`.
 

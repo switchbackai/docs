@@ -23,7 +23,7 @@ Claude Code, Codex, Cursor, Gemini CLI and OpenCode. [Supported agents](../guide
 
 ## Who can read my sessions?
 
-Each member of your organization can read every session of the organization, with its prompts and code, and every Receipt. A login of another organization cannot read them. [The warehouse](../security/security-and-privacy.md#the-warehouse) says who is a member.
+You and the Auditors of your organization read your sessions in full. With the setting "Teammates read Sessions" on, the default, the other members read a session in full when a Receipt on a pull request pins it, and read only its metadata until then. With the setting off, the other members cannot read your sessions. An admin can mark a session private, and can read a hidden session with a logged reason. A login of another organization cannot read them. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the rules.
 
 ## Who can see the Receipt on a pull request?
 
@@ -35,4 +35,4 @@ Everyone who can see the pull request can see the check run and the comment. Onl
 
 ## How do I remove a session?
 
-Run `switchbak erase <path>`. [Erase a session](../guides/cli/manage.md#erase-a-session) says what it removes and what stays.
+To keep a session from being sent, run `switchbak ignore <path>`. To remove a session that the server holds, ask a workspace Admin to erase it. [Erase a session](../guides/cli/manage.md#erase-a-session) says what it removes and what stays.

@@ -61,8 +61,8 @@ Login also accepts `-agents`, `-root` and `-yes`, and passes them to setup.
 
 | Command                            | What it does                                                                 |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
-| `switchbak pause`, `resume`        | Stops and restarts uploads.                                                  |
-| `switchbak erase <path>`           | Erases the session that a file belongs to from the server.                   |
+| `switchbak ignore <path>`          | Sends nothing more of a session file.                                        |
+| `switchbak ignore`                 | Lists the ignored session files.                                             |
 | `switchbak teardown`               | Stops the background services and removes their files.                       |
 | `switchbak uninstall`              | Runs teardown, signs out, and removes the keychain items, logs and settings. |
 | `switchbak uninstall -keep-config` | The same, but keeps `~/.config/switchbak`.                                   |
