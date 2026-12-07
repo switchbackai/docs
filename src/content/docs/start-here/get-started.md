@@ -44,7 +44,9 @@ switchbak login
 
 Your browser opens. Choose GitHub or Google, and check that the page shows the same code as your terminal.
 
-![The login page of switchbak login, with Continue with Google and Continue with GitHub](get-started/choose.png)
+![The switchbak login page: Log in this computer, with Continue with Google and Continue with GitHub](get-started/choose.png)
+
+![The approval page: Log in to acme as @ada, the code ABCD-EFGH to check against your terminal, and Approve or Deny](get-started/approve.png)
 
 ## 3. Create your workspace
 
@@ -89,5 +91,7 @@ switchbak status
 ```
 
 Look for `ready` on the first line. Then run your agent as usual and open a pull request. Its Receipt shows up on the pull request.
+
+![The Get started checklist on the Dashboard: the CLI is set up, GitHub is connected with two repositories, and the last step waits for a first session](get-started/setup.png)
 
 Want more detail on any step? See [Set up the CLI](../guides/cli/set-up.md).

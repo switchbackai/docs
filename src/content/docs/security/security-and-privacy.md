@@ -100,18 +100,22 @@ Each member has one role: Contributor, Admin or Auditor. A new member is a Contr
 - **Metadata**: the title, repository, branch, changed files, models, time, cost and pull request. No transcript, Audit finding or Receipt text.
 - **Restricted**: the page says that the session is restricted, and nothing more.
 
-The organization setting "Teammates read Sessions" is on by default. A session is attributed when a Receipt on a pull request pins it.
+The organization setting "Teammates read Sessions" is on by default. Only an admin changes it, on the Org tab of Settings, and each change asks for confirmation. A change applies to the sessions that exist and to new sessions. A session is attributed when a Receipt on a pull request pins it.
 
 | Who reads                                     | Setting on | Setting off |
 | --------------------------------------------- | ---------- | ----------- |
 | The author of the session                     | Full       | Full        |
 | An Auditor                                    | Full       | Full        |
+| A member the author shared the session with   | Full       | Full        |
 | A Contributor or an Admin, attributed session | Full       | No access   |
 | A Contributor or an Admin, other session      | Metadata   | No access   |
 
-- An admin can mark a session private. A private session is restricted for each member except its author and the Auditors. A Receipt that pins it keeps its quotes.
+- The author of a session can share it with one named member from the Share button on the session page. That member reads it in full. Only the author shares a session: a member it is shared with cannot share it again. The author or an admin can remove a share.
+- An admin can mark a session private. A private session is restricted for each member except its author and the Auditors. A Receipt that pins it keeps its quotes. The mark removes the shares of the session, and the author cannot share it while it is private. When the admin removes the mark, the shares do not come back.
 - An admin can read a session that the policy hides. The admin gives a reason, and the read gives full access for that one page. This is break-glass.
-- The read log records each break-glass read with its reason, each Auditor read of a transcript, each private mark, each erase and each role change. Nobody can change or remove a row. Admins and Auditors read it in Settings, and export it as CSV.
+- The security log records each break-glass read with its reason, each Auditor read of a transcript, each share and each removal of a share, each private mark and each erase. It also records each change that an admin makes to the organization: roles, member removals, invite links, the name, the address, auto-join, approved email domains, the read policy and the GitHub connection.
+- When GitHub removes the GitHub App, the security log records GitHub as the actor, with the GitHub login of the person who removed it.
+- Nobody can change or remove a row of the security log. Admins and Auditors read it in Settings, filter it by kind, person and session, and export it as CSV.
 - Aggregates, such as the cost of the workspace, count every session for every member.
 
 A person who joins a team from an organization of their own moves into the organization of the team. Their sessions of the last 24 hours go to the warehouse of the team, and the members of the team read them under the read policy. The move starts only when the person presses Approve. Their earlier organization is retired. Its other sessions stay in it, and the team cannot read them. Switchbak erases it 7 days after the move. Its Receipt links on pull requests stop opening at the move, because the earlier organization has no members. The backups that hold it expire 30 days after the erase.
@@ -119,6 +123,8 @@ A person who joins a team from an organization of their own moves into the organ
 ### The Audit Service
 
 The warehouse sends each upload to the Audit Service, which reads the session and answers with a verdict and findings. A session that ended more than one day before you first logged in is stored and not sent, until you run `switchbak audit <path>` for it. The exception is up to five of your newest sessions that ended in the 14 days before your first login: the warehouse sends them, so that your workspace shows Audits on the first day.
+
+The Audit Service keeps no copy of a session. It reads the session in memory, answers, and keeps only a log of progress counts and errors for 30 days. To answer, it sends the masked text of the session to TypeSafe, the provider of the Jev decision model. TypeSafe keeps that text under its default terms. Switchbak has no zero data retention agreement with TypeSafe, and an erase does not reach the copy at TypeSafe.
 
 ### The GitHub App
 
@@ -136,7 +142,7 @@ Run `switchbak ignore <path>` before the client sends a session. The client keep
 
 ### Who erases
 
-A workspace admin erases a session from its page in the web app. The read log records the erase. A Switchbak operator can also erase a session. The CLI does not erase.
+A workspace admin erases a session from its page in the web app. The security log records the erase. A Switchbak operator can also erase a session. The CLI does not erase.
 
 ### What erase removes, and what stays
 
@@ -148,4 +154,5 @@ These stay:
 - The id of your installation, the time of its first and last upload, and the client version of the last. Switchbak counts installations with them.
 - Your user and your organization. A removal by an admin, or a revoke by the operator of your organization, signs you out and keeps the record of you.
 - The backups until they expire, and the Receipts already posted on GitHub. The link of such a Receipt to `app.switchbak.dev` stops opening.
-- The read log row of the erase.
+- The copy that TypeSafe keeps of what the Audit Service sent it. See [The Audit Service](#the-audit-service).
+- The security log row of the erase.

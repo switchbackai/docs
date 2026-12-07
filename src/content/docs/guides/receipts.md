@@ -48,6 +48,8 @@ The table has three columns:
 
 A red or yellow count links to the check, which lists the detail.
 
+![A Receipt comment on a pull request: the Blast radius is Low with no sensitive path, then the head commit, one Claude Code session and Open in Switchbak](../start-here/get-started/comment.png)
+
 ### The check run
 
 The check opens with the same intent and table, then these sections:
@@ -57,6 +59,8 @@ The check opens with the same intent and table, then these sections:
   rejected, then the constraints, the human redirects and the open questions.
   Each item cites its turn. An item with no turn is not shown.
 - ↔️ Scope diff: each changed path with a mark and the reason from the session.
+
+![The Receipt check run on GitHub: the head commit and its session, Open in Switchbak, the Blast radius table, and a "Why is this here?" note on a changed file](../start-here/get-started/check.png)
 
 ### Scope marks
 
@@ -74,7 +78,7 @@ Only a member of your organization can open it. A person who is not signed in
 signs in first and then sees the Receipt. A person who is not a member sees no
 Receipt.
 
-![The Receipt page on app.switchbak.dev: the intent, the findings, the checks to settle and the provenance of the session](../start-here/get-started/receipt.png)
+![The Receipt page on app.switchbak.dev: pull request #7 of acme/api, its provenance (agent, session, developer and head), View on GitHub, and the other Receipts of the repository](../start-here/get-started/receipt.png)
 
 ## Experimental sections
 
