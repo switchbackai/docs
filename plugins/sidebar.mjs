@@ -11,6 +11,7 @@ export const groups = [
     items: [
       { slug: 'guides/receipts' },
       { slug: 'guides/accounts-and-workspaces' },
+      { slug: 'guides/dashboard' },
       { label: 'CLI', collapsed: true, items: [{ autogenerate: { directory: 'guides/cli' } }] },
     ],
   },
