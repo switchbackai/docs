@@ -28,6 +28,8 @@ Most tiles show a small badge, such as ↑ 12%. It compares the range with the p
 
 How much the agents worked, and when.
 
+![The Sessions tab: the Activity tiles, the activity heatmap by day and hour, and the Top projects table](dashboard/sessions.png)
+
 ### Activity
 
 | Tile                 | What it counts                                                                                                                            |
@@ -87,6 +89,8 @@ When your workspace has Audits, this card is called Audit and kinds of work and 
 
 What the agent work produced.
 
+![The Changes tab: the Outcomes tiles for commits, PRs merged and lines merged, then the Repositories and Most-changed areas tables](dashboard/changes.png)
+
 ### Outcomes
 
 | Tile         | What it counts                                                                                                               |
@@ -109,6 +113,8 @@ Select a repository to open its Project.
 ## Usage
 
 What the agents cost, and in which tokens. The switch at the top of the tab sets every chart to By cost or By tokens.
+
+![The Usage tab: the Totals tiles for cost and tokens, a Not counted line for Cursor, and the cost per day by model](dashboard/usage.png)
 
 ### Totals
 
@@ -158,6 +164,8 @@ The Sessions that cost the most, or used the most tokens, in the range. Each row
 
 Which agents your workspace uses.
 
+![The Agents tab: Agent usage with active users and Sessions per agent, Agent usage over time, Top skills and Skill usage over time](dashboard/agents.png)
+
 - Agent usage: each agent's Sessions in the range, and its active users: the members who ran at least one Session with it, each counted once. In a workspace with fewer than 5 members, active users are hidden, because a count that small would point at a person.
 - Agent usage over time: each agent's Sessions per day.
 - Top skills and Skill usage over time: the skills that the agents loaded most, by calls and by Sessions. Only agents that record a skill load count here.
@@ -180,6 +188,8 @@ A shell command counts by its first command, so `cd src && grep foo` is a Search
 ## Friction
 
 Where the agents got stuck, and where a person had to step in.
+
+![The Friction tab: the friction totals, the four category cards with their signals, and Friction over time](dashboard/friction.png)
 
 A friction event is one thing that went wrong in a Session, such as a failed tool call or a rate limit. A Session with friction is a Session with at least one friction event.
 
