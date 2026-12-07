@@ -41,11 +41,11 @@ A member of a GitHub organization who is not an owner sees "Waiting for an owner
 
 ## Connect from the web app
 
-An admin can also connect GitHub on [app.switchbak.dev](https://app.switchbak.dev) without the CLI. Open the Overview, and in the Get started checklist press Install GitHub App. The Connect GitHub step is the same as in the steps above.
+An admin can also connect GitHub on [app.switchbak.dev](https://app.switchbak.dev) without the CLI. Open the Dashboard, and in the Get started with switchbak checklist press Install GitHub App. The Connect GitHub step is the same as in the steps above.
 
 ![The Connect GitHub step on the Dashboard: the permissions of the App, the organizations with Install, and the Organization on GitHub field](github/step.png)
 
-Settings, Integrations then shows the GitHub App as installed, with its repositories. Press Manage on GitHub to add a repository.
+Settings, Integrations then shows each GitHub account that the App is installed on, with its repositories. To add a repository, press Configure next to the account, and select it on GitHub.
 
 ![The Integrations tab of Settings: the GitHub App is installed on acme with two selected repositories, with Configure, Connect another organization and Refresh](github/integrations.png)
 

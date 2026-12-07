@@ -1,12 +1,12 @@
 ---
 title: Receipt
-description: Read the intent, false claims, blast radius and scope that the Receipt records for a change.
+description: Read the blast radius and the sessions that a Receipt records for a change, and see which sections come next.
 sidebar:
   label: "Receipts"
   order: 1
 ---
 
-The Receipt is the distilled, cited record that holds the intent, constraints, decisions, redirects, negatives, open questions, and each changed path matched to its cited reason. Receipts are created per Changeset at one head, and it pulls together every Session that produced that change. Each stored Receipt never changes, instead a change (e.g., PR) gets a new one whenever its head or inputs change.
+A Receipt is the record of the sessions behind a change at one head commit. Each Receipt covers one Changeset and pulls together every Session that produced it. A stored Receipt never changes. When the head or the sessions of a pull request change, it gets a new Receipt.
 
 ## How a Receipt is created
 
@@ -15,84 +15,105 @@ Here's how a Receipt is produced:
 1. The client on your laptop sends session streams to Switchbak.
 2. Each stream goes to the Audit Service. It returns a Verdict (pass / review / fail) and Findings (fix, ask, undecided, claim). This step is per Session, not per PR.
 3. Switchbak links and attributes a Changeset to the Sessions that produced it; several sessions can feed one Changeset.
-4. The Receipt is built from the audits of the attributed sessions, persisted, then shown in the Switchbak UI and on the GitHub check.
+4. The Receipt is built from the attributed sessions and their Audits, stored, then shown in the Switchbak app and on GitHub.
+
+The Audit's output stays hidden until it passes our checks. See [Sections that come next](#sections-that-come-next).
 
 ## Receipt on a GitHub PR
 
 On each push to a pull request in a connected repository, the Switchbak App
 writes a Receipt in two places: a check run named `🧾 Receipt`, and one comment
-that it edits on each push. The comment is short:
+that it edits on each push. The comment looks like this:
 
-> ##### 🧾 Receipt
+> ### 🧾 Receipt
 >
->> **🎯 Add a small retry helper for transient payment API failures.** <sub>session</sub>
+> | Blast radius                            |
+> | :-------------------------------------- |
+> | 🟢 **Low** <sub>no sensitive path</sub> |
 >
-> | False claims | Blast radius                            | Scope                                     |
-> | :----------- | :-------------------------------------- | :---------------------------------------- |
-> | 🟢 **None**  | 🔴 **High** <sub>billing/payments</sub> | 🟢 **None flagged** <sub>of 3 paths</sub> |
->
-> <sub>Head 8ab31c2 · 1 Claude Code session · Open in Switchbak ↗</sub>
+> <sub>Head 279268a · 1 Claude Code session · Open in Switchbak ↗</sub>
 
-The quote is the intent of the change, in the words of the session. The
-citation after it says who stated it and in which turn.
+Blast radius is low, medium or high. It comes from rules on the changed paths,
+and the reason follows it, for example `billing/payments`, `docs only` or `no
+sensitive path`.
 
-The table has three columns:
-
-- False claims: the claims that the session made and that its own tool results
-  do not back. The session says that a check passed, and the run failed or
-  did not run.
-- Blast radius: low, medium or high, from rules on the changed paths, with the
-  reason, for example `billing/payments` or `docs only`. The Audit can raise
-  the level from what the session says. It does not lower it.
-- Scope: the changed paths that the session does not explain.
-
-A red or yellow count links to the check, which lists the detail.
+The last line names the head commit that the Receipt describes and counts the
+sessions behind it, by agent. "Open in Switchbak" opens the Receipt in the app.
 
 ![A Receipt comment on a pull request: the Blast radius is Low with no sensitive path, then the head commit, one Claude Code session and Open in Switchbak](../start-here/get-started/comment.png)
 
 ### The check run
 
-The check opens with the same intent and table, then these sections:
+The check's title names the head commit and the sessions, the same as the last
+line of the comment. Its summary has "Open in Switchbak" and the same Blast
+radius table. Its conclusion is always neutral.
 
-- 🔴 False claims: each claim, what the tool results show, and the turn.
-- 🔖 Decision record: the decisions, each with the option that the session
-  rejected, then the constraints, the human redirects and the open questions.
-  Each item cites its turn. An item with no turn is not shown.
-- ↔️ Scope diff: each changed path with a mark and the reason from the session.
+![The Receipt check run on GitHub: the head commit and its session, Open in Switchbak and the Blast radius table](../start-here/get-started/check.png)
 
-![The Receipt check run on GitHub: the head commit and its session, Open in Switchbak, the Blast radius table, and a "Why is this here?" note on a changed file](../start-here/get-started/check.png)
+## The Receipt page
 
-### Scope marks
+"Open in Switchbak" and the check's Details open the Receipt on
+`app.switchbak.dev`. Only a member of your organization can open it. If you
+aren't signed in, you sign in first and then see the Receipt. A person who
+isn't a member sees no Receipt.
 
-| Mark | Meaning                                                                                             |
-| ---- | --------------------------------------------------------------------------------------------------- |
-| 🟢   | The session asked for the change.                                                                   |
-| 🧪   | A test of what the session asked for.                                                               |
-| 🟡   | Flagged: the session did not mention it, or the session promised it and the diff does not touch it. |
-| ⚪   | Flagged: the diff neither touches nor explains it.                                                  |
-
-The check adds a "Why is this here?" note to each changed file. Its title
-names the head commit that the Receipt describes and the sessions. "Open in
-Switchbak" and the check's Details open the Receipt on `app.switchbak.dev`.
-Only a member of your organization can open it. A person who is not signed in
-signs in first and then sees the Receipt. A person who is not a member sees no
-Receipt.
+The page shows the pull request and its repository, then Provenance: the agent,
+each session, the developer and the head commit. View on GitHub opens the pull
+request. The other Receipts of the repository follow.
 
 ![The Receipt page on app.switchbak.dev: pull request #7 of acme/api, its provenance (agent, session, developer and head), View on GitHub, and the other Receipts of the repository](../start-here/get-started/receipt.png)
 
-## Experimental sections
+## Sections that come next
 
-Some parts of a Receipt come from the Audit: the Verdict, the findings and
-blast radius, and the decisions behind a change.
+The Audit reads each session and finds more than the blast radius: the intent
+of the change, the claims that don't hold, the decisions behind it, and the
+changed paths the session doesn't explain. We check each of these against
+labelled sessions before you see it. Each section climbs these steps:
 
-We check each of these against labelled sessions before we show it as fact.
-Until a section passes that check, it carries an **Experimental** label and a
-"Not checked yet" link to this page. Read it as a lead to look into, not a
-verdict on the work. When a section passes, the label goes away. A section can
-also stay hidden until it's ready.
+| Step         | What you see                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| Hidden       | Nothing. Every section is at this step today.                                                     |
+| Experimental | The section in the app, with an **Experimental** label and a "Not checked yet" link to this page. |
+| Fact         | The section in the app and on GitHub, with no label.                                              |
+| Counted      | Its counts too, on your workspace's health, its repositories and areas, and your profile.         |
 
-Counts built from the Audit stay hidden until they pass a stricter check:
-the failed-Audit and false-claim counts on your workspace's health, its
+These are the sections, and where each one shows when it passes:
+
+- Intent: the purpose of the change, in the words of the session, with the
+  turn that states it. The comment and the check open with it.
+- Verdict: pass, review or fail, on the Receipt page.
+- False claims: the claims that the session made and that its own tool results
+  don't back. Say the session says a check passed, and the run failed or didn't
+  run. The comment counts them, and the check lists each claim, what the tool
+  results show, and the turn.
+- Decision record: the decisions, each with the option that the session
+  rejected, then the constraints, the human redirects and the open questions.
+  Each item cites its turn. The check lists them.
+- Scope: the changed paths that the session doesn't explain. The comment counts
+  them, the check lists each path with a mark, and each changed file gets a
+  "Why is this here?" note with the reason from the session.
+- Blast radius raised by the Audit: the Audit can raise the level from what the
+  session says. It doesn't lower it.
+
+### Experimental sections
+
+An experimental section is in the app only. Read it as a lead to look into,
+not a verdict on the work. When a section passes its check, the label goes
+away and the section shows on GitHub too.
+
+Counts built from the Audit stay hidden until they reach Counted: the
+failed-Audit and false-claim counts on your workspace's health, its
 repositories and areas, and your profile; the claims that didn't hold; what
 you had to redirect; and the quality of your agents compared. A count repeats
 each error and can name a person, so it never carries the Experimental label.
+
+### Scope marks
+
+When Scope shows, each changed path in the check has one of these marks:
+
+| Mark | Meaning                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------- |
+| 🟢   | The session asked for the change.                                                                 |
+| 🧪   | A test of what the session asked for.                                                             |
+| 🟡   | Flagged: the session didn't mention it, or the session promised it and the diff doesn't touch it. |
+| ⚪   | Flagged: the diff neither touches nor explains it.                                                |
