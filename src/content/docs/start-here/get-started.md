@@ -92,8 +92,8 @@ switchbak status
 
 Look for `ready` on the first line. Then run your agent as usual and open a pull request. Its Receipt shows up on the pull request.
 
-![The Get started checklist on the Dashboard: the CLI is set up, GitHub is connected with two repositories, and the last step waits for a first session](get-started/setup.png)
+![The Get started checklist on Signals: the CLI is set up, GitHub is connected with two repositories, and the last step waits for a first session](get-started/setup.png)
 
 Want more detail on any step? See [Set up the CLI](../guides/cli/set-up.md).
 
-Once your Sessions arrive, the Dashboard fills in. [Dashboard](../guides/dashboard.md) explains each number on it.
+Once your Sessions arrive, Signals fills in. [Signals](../guides/signals.md) explains each number on it.

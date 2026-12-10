@@ -43,6 +43,8 @@ const moved = {
   '/guides/cli/erase-a-session/': '/guides/cli/manage/',
   '/guides/cli/upgrade-and-remove/': '/guides/cli/manage/',
   '/guides/cli/all-commands/': '/guides/cli/commands/',
+  // The app renamed its Dashboard page to Signals.
+  '/guides/dashboard/': '/guides/signals/',
 };
 
 export default defineConfig({

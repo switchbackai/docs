@@ -1,13 +1,13 @@
 ---
-title: Dashboard
-description: Read the numbers on the Dashboard of app.switchbak.dev, tab by tab, and see what each one counts.
+title: Signals
+description: Read the numbers on the Signals page of app.switchbak.dev, tab by tab, and see what each one counts.
 sidebar:
   order: 3
 ---
 
 <!-- Sources: services/app/src/overview/, services/sep/docs/ACTIVITY.md, FRICTION.md, COST.md, KIND.md. -->
 
-The Dashboard is the first page you see at [app.switchbak.dev](https://app.switchbak.dev). It shows what the coding agents of your workspace did: how much they worked, what they shipped, what it cost, and where they got stuck. It never ranks people.
+Signals is the first page you see at [app.switchbak.dev](https://app.switchbak.dev). It shows what the coding agents of your workspace did: how much they worked, what they shipped, what it cost, and where they got stuck. It never ranks people.
 
 The page has five tabs: Sessions, Changes, Usage, Agents and Friction. Each card has an (i) next to its title. Hover it for a short reminder of what the card counts. This page gives the full story.
 
@@ -17,7 +17,7 @@ A Session is one continuous run of an agent, from the first prompt to the end. W
 
 The two buttons at the top right set what every tab shows.
 
-- Date range: the last 24 hours, 7 days, 30 days, 90 days or 12 months. The Dashboard opens on the last 7 days. You can also pick your own From and To dates. Custom dates are whole days in UTC.
+- Date range: the last 24 hours, 7 days, 30 days, 90 days or 12 months. Signals opens on the last 7 days. You can also pick your own From and To dates. Custom dates are whole days in UTC.
 - Filters: narrow the page to one Project, one Agent or both. The Model filter shows only on the Usage tab, because only usage is split by model. Each filter you set shows as a chip under the title. Press the × on a chip to clear it.
 
 A Project is the repository that a Session worked in. A Session that ran outside a git repository has its folder as its Project.
@@ -28,7 +28,7 @@ Most tiles show a small badge, such as ↑ 12%. It compares the range with the p
 
 How much the agents worked, and when.
 
-![The Sessions tab: the Activity tiles, the activity heatmap by day and hour, and the Top projects table](dashboard/sessions.png)
+![The Sessions tab: the Activity tiles, the activity heatmap by day and hour, and the Top projects table](signals/sessions.png)
 
 ### Activity
 
@@ -89,7 +89,7 @@ When your workspace has Audits, this card is called Audit and kinds of work and 
 
 What the agent work produced.
 
-![The Changes tab: the Outcomes tiles for commits, PRs merged and lines merged, then the Repositories and Most-changed areas tables](dashboard/changes.png)
+![The Changes tab: the Outcomes tiles for commits, PRs merged and lines merged, then the Repositories and Most-changed areas tables](signals/changes.png)
 
 ### Outcomes
 
@@ -114,7 +114,7 @@ Select a repository to open its Project.
 
 What the agents cost, and in which tokens. The switch at the top of the tab sets every chart to By cost or By tokens.
 
-![The Usage tab: the Totals tiles for cost and tokens, a Not counted line for Cursor, and the cost per day by model](dashboard/usage.png)
+![The Usage tab: the Totals tiles for cost and tokens, a Not counted line for Cursor, and the cost per day by model](signals/usage.png)
 
 ### Totals
 
@@ -164,7 +164,7 @@ The Sessions that cost the most, or used the most tokens, in the range. Each row
 
 Which agents your workspace uses.
 
-![The Agents tab: Agent usage with active users and Sessions per agent, Agent usage over time, Top skills and Skill usage over time](dashboard/agents.png)
+![The Agents tab: Agent usage with active users and Sessions per agent, Agent usage over time, Top skills and Skill usage over time](signals/agents.png)
 
 - Agent usage: each agent's Sessions in the range, and its active users: the members who ran at least one Session with it, each counted once. In a workspace with fewer than 5 members, active users are hidden, because a count that small would point at a person.
 - Agent usage over time: each agent's Sessions per day.
@@ -189,7 +189,7 @@ A shell command counts by its first command, so `cd src && grep foo` is a Search
 
 Where the agents got stuck, and where a person had to step in.
 
-![The Friction tab: the friction totals, the four category cards with their signals, and Friction over time](dashboard/friction.png)
+![The Friction tab: the friction totals, the four category cards with their signals, and Friction over time](signals/friction.png)
 
 A friction event is one thing that went wrong in a Session, such as a failed tool call or a rate limit. A Session with friction is a Session with at least one friction event.
 
