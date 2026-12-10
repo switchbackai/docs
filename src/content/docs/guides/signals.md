@@ -189,7 +189,7 @@ A shell command counts by its first command, so `cd src && grep foo` is a Search
 
 Where the agents got stuck, and where a person had to step in.
 
-![The Friction tab: the friction totals, the four category cards with their signals, and Friction over time](signals/friction.png)
+![The Friction tab: the friction totals, the four category cards with their friction events, and Friction over time](signals/friction.png)
 
 A friction event is one thing that went wrong in a Session, such as a failed tool call or a rate limit. A Session with friction is a Session with at least one friction event.
 
@@ -204,7 +204,7 @@ A friction event is one thing that went wrong in a Session, such as a failed too
 
 ### The four categories
 
-Select a category card to show only its signals in the charts and the list below it.
+Select a category card to show only its friction events in the charts and the list below it.
 
 Prompt quality: how clear the asks were.
 
@@ -236,7 +236,7 @@ Tool reliability: whether the tools worked.
 
 No task framing, No acceptance evidence, Code-context gaps and Frustrated come from the Audit, so they show only for Sessions that have one.
 
-Not every agent records every signal. When no agent in the range records one, it shows as Not recorded, not as zero.
+Not every agent records every friction event. When no agent in the range records one, it shows as Not recorded, not as zero.
 
 ### Friction over time
 
