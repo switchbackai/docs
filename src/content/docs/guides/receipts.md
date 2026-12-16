@@ -90,11 +90,13 @@ neutral.
 aren't signed in, you sign in first and then see the Receipt. A person who
 isn't a member sees no Receipt.
 
-The page shows the pull request and its repository, then Provenance: the agent,
-each session, the developer and the head commit. View on GitHub opens the pull
-request. The other Receipts of the repository follow.
+The link opens the page of the pull request, on its Receipt tab. The tab shows
+the latest Receipt, also when you open the link of an older check. It has the
+intent, the history of what people asked for, the merge risk and the
+composition of the change. The Audit tab and the Files tab are beside it. The
+GitHub button opens the pull request.
 
-![The Receipt page on app.switchbak.dev: pull request #7 of acme/api, its provenance (agent, session, developer and head), View on GitHub, and the other Receipts of the repository](../start-here/get-started/receipt.png)
+![The Receipt tab on app.switchbak.dev: pull request #7 of acme/api, its intent, its merge risk, and the Audit and Files tabs](../start-here/get-started/receipt.png)
 
 ## Sections that come next
 
