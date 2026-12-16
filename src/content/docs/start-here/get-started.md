@@ -84,6 +84,8 @@ switchbak connect
 
 Choose your GitHub organization for a Team workspace, or your own account for a Personal one. The page then says "GitHub is connected". If you're a member of a Team workspace, your admin does this step. See [Connect GitHub](../admin/integrations/github.md).
 
+Login then shows a live list of your sessions. Press `q` to leave it. Your uploads keep running.
+
 ## 5. Check it's working
 
 ```bash

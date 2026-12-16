@@ -42,6 +42,23 @@ switchbak list
 
 A session that the server doesn't have shows its file path in place of a title. If the server doesn't answer, the list shows only the sessions on this Mac.
 
+### Watch them live
+
+Run `switchbak` with nothing after it to keep the list open. It updates every few seconds, and a session that changes turns bold for a moment:
+
+```bash
+switchbak
+```
+
+| Key             | What it does                                 |
+| --------------- | -------------------------------------------- |
+| `↑` `↓`         | Moves to another session.                    |
+| `enter`         | Opens the session's Receipt in your browser. |
+| `p`             | Opens its pull request on GitHub.            |
+| `q` or `ctrl-c` | Quits. The background service keeps running. |
+
+The live view also opens at the end of `switchbak setup` and `switchbak login`. It doesn't open with `-yes` or `--device`, or outside a terminal.
+
 ## Find an Audit without the path
 
 You don't need a session's path to read its Audit:
