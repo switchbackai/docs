@@ -40,6 +40,9 @@ Login also accepts `-agents`, `-root` and `-yes`, and passes them to setup.
 | `switchbak status`       | Shows whether this Mac is installed, authenticated and connected, then the details. |
 | `switchbak status -json` | The same as JSON. Exits non-zero unless this Mac is ready.                          |
 | `switchbak whoami`       | Prints the accounts that this Mac is logged in as, and the workspace.               |
+| `switchbak list`         | Lists your recent sessions, and how far each one is from a Receipt.                 |
+| `switchbak list -n 50`   | The same, for up to 100 sessions. The default is 20.                                |
+| `switchbak list -json`   | The same as JSON.                                                                   |
 | `switchbak next`         | Shows your next setup step, who does it, and the command to run.                    |
 | `switchbak next -json`   | The same as JSON. `step` is `done` when setup is complete.                          |
 | `switchbak update`       | Checks the signature of the newest release, and installs it with Homebrew.          |

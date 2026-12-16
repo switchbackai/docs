@@ -19,6 +19,29 @@ Read what the audit of your newest session found:
 
 Run that command. It prints the Verdict, how many Findings there are, and one line for each Finding. If the Audit isn't finished yet, the command waits for it, for up to 20 minutes. Use `-limit` to change how long it waits, for example `-limit 5m`.
 
+## See how far each session is
+
+`switchbak list` shows your recent sessions, newest first. The last column says how far each one is:
+
+```bash
+switchbak list
+```
+
+| What it says                                    | What it means                                                                                                     |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Receipt #63`                                   | A pull request that the session fed has a Receipt. The link opens it.                                             |
+| `audited (pass), no Receipt yet`                | The Audit is done. A Receipt comes when the work is in a pull request.                                            |
+| `auditing`                                      | The Audit is waiting or running.                                                                                  |
+| `not audited`                                   | The session has no Audit, and the line says why. See [Which sessions get an Audit](#which-sessions-get-an-audit). |
+| `uploaded, no Audit yet`                        | The server has the session, and no Audit has started.                                                             |
+| `uploaded`                                      | This Mac sent the session, and the list has no word from the server on it yet.                                    |
+| `uploaded; the server cannot read a part of it` | The server stored the session, but at least one record is in a form it doesn't know.                              |
+| `on this Mac: waiting to upload`                | The background service hasn't sent the newest changes yet.                                                        |
+| `on this Mac: held by …`                        | A rule in your settings keeps the session on this Mac.                                                            |
+| `on this Mac: ignored`                          | You ran `switchbak ignore` on it.                                                                                 |
+
+A session that the server doesn't have shows its file path in place of a title. If the server doesn't answer, the list shows only the sessions on this Mac.
+
 ## Find an Audit without the path
 
 You don't need a session's path to read its Audit:

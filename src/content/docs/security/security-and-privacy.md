@@ -96,6 +96,20 @@ When you log in with Google, Switchbak keeps your Google account id and your ver
 
 When you link GitHub and Google, both identities belong to one Switchbak account. Switchbak merges no accounts: it refuses a link to an identity that another account holds.
 
+### Your use of the web app
+
+The web app sends events to Switchbak's own server, and to no other service. Switchbak uses them to see which parts of the product help. Each event holds its name, the time, your user and your workspace. Some events hold more:
+
+- **A page**: the kind of page, for example "a session". Not its address, its title or your search.
+- **A Receipt**: its id, the kind of page that linked it, and whether you are its author.
+- **A session**: its id, its agent, and the kind of page that you came from.
+- **A finding that you open**: its id and the id of its Receipt.
+- **A rating**: the id of the Receipt, and "Useful" or "Not useful".
+
+Two events come from outside the web app. When an agent calls a Switchbak tool over MCP, the event holds the name of the tool and whether it answered. It does not hold what the agent asked or what it got. When you sign out of the CLI, the event holds no more than its name, the time, your user and your workspace.
+
+An event holds no prompt, code, title or path from a session.
+
 ### The warehouse
 
 The client sends the bytes of each watched file to `sep.switchbak.dev` over TLS on port 443, with the checkout table, your host name, the id of your installation and the client version. The warehouse runs in an AWS account that Switchbak operates. It holds the data of your organization in a Postgres schema and role of its own. A login of another organization cannot read it.
