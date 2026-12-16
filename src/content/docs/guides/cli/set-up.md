@@ -75,7 +75,7 @@ Configure shows a checklist of agents, then a checklist of folders. Each list st
 | ------- | ----------------------------------------------- |
 | ↑ and ↓ | Move between rows.                              |
 | Space   | Select or clear a row.                          |
-| →       | Show the projects of Claude Code or Cursor.     |
+| →       | Show the projects of Claude Code or Grok Build. |
 | ←       | Hide the projects.                              |
 | a       | Select every row, or clear every row.           |
 | Enter   | Confirm. On "add a path", type a folder to add. |
@@ -101,7 +101,7 @@ switchbak setup -agents claude_code,codex -root ~/code -yes
 | ----------- | --------------------------------------- | ------------- |
 | Claude Code | `~/.claude/projects/`                   | `claude_code` |
 | Codex       | `~/.codex/sessions/`                    | `codex`       |
-| Cursor      | `~/.cursor/projects/`                   | `cursor`      |
+| Grok Build  | `~/.cursor/projects/`                   | `cursor`      |
 | Gemini CLI  | `~/.gemini/tmp/`, `~/.gemini/sessions/` | `gemini_cli`  |
 | OpenCode    | `~/.local/share/opencode/storage/`      | `opencode`    |
 

@@ -18,11 +18,21 @@ A Session is one continuous run of an agent, from the first prompt to the end. W
 The two buttons at the top right set what every tab shows.
 
 - Date range: the last 24 hours, 7 days, 30 days, 90 days or 12 months. Signals opens on the last 7 days. You can also pick your own From and To dates. Custom dates are whole days in UTC.
-- Filters: narrow the page to one Project, one Agent or both. The Model filter shows only on the Usage tab, because only usage is split by model. Each filter you set shows as a chip under the title. Press the × on a chip to clear it.
+- Filters: narrow the page to one Project, one Agent or both. The Model filter shows only on the Changes and Usage tabs. On Changes, a PR whose Sessions used two models counts under each of them. Each filter you set shows as a chip under the title. Press the × on a chip to clear it.
 
 A Project is the repository that a Session worked in. A Session that ran outside a git repository has its folder as its Project.
 
 Most tiles show a small badge, such as ↑ 12%. It compares the range with the period of the same length just before it. For the last 7 days, that's the 7 days before those. Hover the tile to see the earlier number. When your workspace's first Session falls inside that earlier period, the earlier period is only partly covered, so the badge is muted and doesn't give a percentage.
+
+## Export a chart
+
+Each chart card has a ⋯ button at the right of its title. It opens three choices:
+
+- Copy as image: puts a PNG of the card on your clipboard, ready to paste into a thread or a document.
+- Download PNG: saves the same image as a file.
+- Download CSV: saves the numbers behind the chart.
+
+The image and the CSV both name the chart, the workspace, the date range and the filters, so a pasted chart still says what it shows. The image uses your current theme. In a workspace with fewer than 5 members, no export includes active-user counts.
 
 ## Sessions
 
@@ -47,7 +57,7 @@ When your Sessions started, in your own time zone. Switch between Sessions and M
 - For a range of 30 days or less, the grid has one row for each day of the week and one column for each hour. Two Mondays in the range add up in the same row. Use the Days and Hours menus to show only weekdays, weekends, working hours (9:00 to 18:00) or off hours.
 - For a longer range, it's a calendar with one cell for each day.
 
-The line under the grid names the busiest hour or day and the longest streak: the most days in a row with at least one Session.
+Under the grid, a green chip names the busiest hour or day. Select it to highlight that cell, and select it again to clear the highlight. Beside the chip is the longest streak: the most days in a row with at least one Session. The tag beside the title names your time zone.
 
 ### Top projects
 
@@ -89,7 +99,7 @@ When your workspace has Audits, this card is called Audit and kinds of work and 
 
 What the agent work produced.
 
-![The Changes tab: the Outcomes tiles for commits, PRs merged and lines merged, then the Repositories and Most-changed areas tables](signals/changes.png)
+![The Changes tab: the Outcomes tiles for commits, PRs merged and lines merged, the Merge risk and the Findings of those PRs over time, then the Repositories and Most-changed areas tables](signals/changes.png)
 
 ### Outcomes
 
@@ -101,11 +111,35 @@ What the agent work produced.
 
 Every agent counts here, because the line counts come from GitHub, not from the agent.
 
+### Merge risk
+
+How much it would cost if a change turned out to be wrong, for the merged PRs that an agent Session worked on. The chart shows the PRs that merged in each period, split into High, Medium and Low. The legend gives the totals of the range. Select a level in the legend to show only that level. A 24-hour range shows hours, and a long range shows weeks or months. A lighter bar is a period that the range covers only in part.
+
+The risk comes from the files that a PR changed: how far the change reaches, and what a revert leaves undone. A database migration is High, because a revert doesn't undo it. A change to docs only is Low. High doesn't mean that something is wrong with the PR.
+
+- Not assessed: the PR has no Receipt, or its Receipt is missing one of the two parts.
+- The page of a PR can show a higher risk than this card counts. The Audit can raise the risk of one PR, and this card leaves that out.
+
+### Findings
+
+What switchbak found in the merged PRs that an agent Session worked on. These are the same findings as on the Audit tab of each PR. The chart shows them by the date that their PR merged, split into Critical, Major and Minor. Hover a bar to see how many PRs merged then, and the findings per PR. More findings can mean only that more PRs merged. The legend gives the totals of the range. Select a severity to show only that severity. The findings come from:
+
+| Source     | What it finds                                                                                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rules      | Events in the Session's record: a force push, a new dependency, or an edit to agent instructions, hooks or CI config. Minor ones are an edit after the agent read web content, and an edit in a folder whose AGENTS.md the agent didn't read. |
+| Collisions | Another agent Session, outside the PR, edited the same files.                                                                                                                                                                                 |
+
+Findings per PR is the average over the PRs that merged in that period, for the severities that the chart shows. A finding that repeats in one PR counts once.
+
+A finding is something to look at, not proof of a problem. A routine dependency update is a Major finding, for example.
+
+The Auditor's own findings aren't counted here yet, so the Audit tab of a PR can show more.
+
 ### Where change lands
 
 Two tables, for the PRs merged in the range:
 
-- Repositories: each repository's merged PRs, and the share of them that an agent worked on. When Audits run, it also shows the PRs that failed the Audit.
+- Repositories: each repository's merged PRs, the share of them that an agent worked on, and how many of those are High risk. When Audits run, it also shows the PRs that failed the Audit.
 - Most-changed areas: the folders that the merged PRs changed most, two levels deep. Collisions counts the PRs where an agent Session outside the PR edited the same files. When Audits run, it also shows false claims.
 
 Select a repository to open its Project.
@@ -114,7 +148,7 @@ Select a repository to open its Project.
 
 What the agents cost, and in which tokens. The switch at the top of the tab sets every chart to By cost or By tokens.
 
-![The Usage tab: the Totals tiles for cost and tokens, a Not counted line for Cursor, and the cost per day by model](signals/usage.png)
+![The Usage tab: the Totals tiles for cost and tokens, a Not counted line for Grok Build, and the cost per day by model](signals/usage.png)
 
 ### Totals
 
@@ -131,7 +165,7 @@ What the agents cost, and in which tokens. The switch at the top of the tab sets
 
 Total cost is what the tokens would cost at the published price of each model. It isn't your bill: a plan or a discount can change what you pay. A model with no published price shows a dash, and the tile says how many tokens have no price.
 
-Some agents record no token use. Cursor is one. Their Sessions show under the totals as Not counted, with their count of Sessions, and they don't add to any cost or token number.
+Some agents record no token use. Grok Build is one. Their Sessions show under the totals as Not counted, with their count of Sessions, and they don't add to any cost or token number.
 
 ### Usage over time
 
@@ -166,9 +200,9 @@ Which agents your workspace uses.
 
 ![The Agents tab: Agent usage with active users and Sessions per agent, Agent usage over time, Top skills and Skill usage over time](signals/agents.png)
 
-- Agent usage: each agent's Sessions in the range, and its active users: the members who ran at least one Session with it, each counted once. In a workspace with fewer than 5 members, active users are hidden, because a count that small would point at a person.
+- Agent usage: each agent's Sessions in the range, and its active users: the members who ran at least one Session with it, each counted once. In a workspace with fewer than 5 members, active users are hidden, because a count that small would point to an individual.
 - Agent usage over time: each agent's Sessions per day.
-- Top skills and Skill usage over time: the skills that the agents loaded most, by calls and by Sessions. Only agents that record a skill load count here.
+- Top skills and Skill usage over time: the skills that the agents loaded most, by calls and by Sessions. Only agents that record a skill load count here. Select a skill to open the Sessions that used it in the same range. The filter shows as a Skill pill on the Sessions list, and you can remove it there.
 - Tool usage by category: every tool call, grouped by what it does.
 
 | Category | The calls                                                    |

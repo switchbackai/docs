@@ -1,6 +1,6 @@
 ---
 title: Receipt
-description: Read the blast radius and the sessions that a Receipt records for a change, and see which sections come next.
+description: Read the intent, the merge risk and the sessions that a Receipt records for a change, and see which sections come next.
 sidebar:
   label: "Receipts"
   order: 1
@@ -17,7 +17,7 @@ Here's how a Receipt is produced:
 3. Switchbak links and attributes a Changeset to the Sessions that produced it; several sessions can feed one Changeset.
 4. The Receipt is built from the attributed sessions and their Audits, stored, then shown in the Switchbak app and on GitHub.
 
-The Audit's output stays hidden until it passes our checks. See [Sections that come next](#sections-that-come-next).
+The Audit's output, except the [intent](#intent), stays hidden until it passes our checks. See [Sections that come next](#sections-that-come-next).
 
 ## Receipt on a GitHub PR
 
@@ -27,26 +27,59 @@ that it edits on each push. The comment looks like this:
 
 > ### 🧾 Receipt
 >
-> | Blast radius                            |
-> | :-------------------------------------- |
-> | 🟢 **Low** <sub>no sensitive path</sub> |
+>> **🎯 Add a retry helper for transient payment API failures** <sub>author · turn 1</sub>
 >
-> <sub>Head 279268a · 1 Claude Code session · Open in Switchbak ↗</sub>
+> | Merge risk    | **Medium** | Why                        |
+> | :------------ | :--------- | :------------------------- |
+> | Blast radius  | **High**   | `billing/payments`         |
+> | Rollback cost | **Low**    | A revert undoes every path |
+>
+> **Open in Switchbak**
+>
+> <sub>Head 279268a · 1 Claude Code session</sub>
 
-Blast radius is low, medium or high. It comes from rules on the changed paths,
-and the reason follows it, for example `billing/payments`, `docs only` or `no
-sensitive path`.
+### Intent
+
+Intent is the purpose of the change, in the words of the session, with the turn
+that states it. It quotes a person, so GitHub shows it only on a private
+repository. The comment and the check leave it out when:
+
+- The repository is public.
+- GitHub doesn't tell Switchbak if the repository is private.
+- "Teammates read Sessions" is off.
+
+### Merge risk
+
+Merge risk is low, medium or high. It combines the blast radius, how far the
+change reaches, and the rollback cost, how hard the change is to undo. Both
+come from rules on the changed paths, and each has its reason. A level that the
+rules can't set shows "Not assessed", and the merge risk does too.
+
+The rollback cost is low when a revert undoes every path. It's higher when the
+change touches something that a revert doesn't undo, for example a migration.
+
+The blast radius has these levels:
+
+| Level  | What the change touches                                         |
+| ------ | --------------------------------------------------------------- |
+| High   | Migrations, auth, billing and payments, or secrets              |
+| Medium | Infrastructure, CI configuration, or agent instructions         |
+| Low    | Anything else, including tests and docs in one of those folders |
+
+Agent instructions are files such as `AGENTS.md` and `CLAUDE.md`. The size of
+the change doesn't set the level. When GitHub cuts the list of changed files,
+the level is at least medium.
 
 The last line names the head commit that the Receipt describes and counts the
-sessions behind it, by agent. "Open in Switchbak" opens the Receipt in the app.
-
-![A Receipt comment on a pull request: the Blast radius is Low with no sensitive path, then the head commit, one Claude Code session and Open in Switchbak](../start-here/get-started/comment.png)
+sessions behind it, by agent. The "Open in Switchbak" button opens the Receipt
+in the app.
 
 ### The check run
 
 The check's title names the head commit and the sessions, the same as the last
-line of the comment. Its summary has "Open in Switchbak" and the same Blast
-radius table. Its conclusion is always neutral.
+line of the comment. Its summary has "Open in Switchbak", the intent under the
+same rules as the comment, and the blast radius. Its conclusion is always
+neutral.
 
 ![The Receipt check run on GitHub: the head commit and its session, Open in Switchbak and the Blast radius table](../start-here/get-started/check.png)
 
@@ -65,22 +98,20 @@ request. The other Receipts of the repository follow.
 
 ## Sections that come next
 
-The Audit reads each session and finds more than the blast radius: the intent
-of the change, the claims that don't hold, the decisions behind it, and the
-changed paths the session doesn't explain. We check each of these against
+The Audit reads each session and finds more than the intent: the claims that
+don't hold, the decisions behind the change, and the changed paths the session
+doesn't explain. We check each of these against
 labelled sessions before you see it. Each section climbs these steps:
 
-| Step         | What you see                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| Hidden       | Nothing. Every section is at this step today.                                                     |
-| Experimental | The section in the app, with an **Experimental** label and a "Not checked yet" link to this page. |
-| Fact         | The section in the app and on GitHub, with no label.                                              |
-| Counted      | Its counts too, on your workspace's health, its repositories and areas, and your profile.         |
+| Step         | What you see                                                                              |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| Hidden       | Nothing. Each section below is at this step.                                              |
+| Experimental | The section in the app, with no label. GitHub doesn't show it yet.                        |
+| Fact         | The section in the app and on GitHub, with no label.                                      |
+| Counted      | Its counts too, on your workspace's health, its repositories and areas, and your profile. |
 
 These are the sections, and where each one shows when it passes:
 
-- Intent: the purpose of the change, in the words of the session, with the
-  turn that states it. The comment and the check open with it.
 - Verdict: pass, review or fail, on the Receipt page.
 - False claims: the claims that the session made and that its own tool results
   don't back. Say the session says a check passed, and the run failed or didn't

@@ -17,9 +17,13 @@ Switchbak is in beta. During the beta, these terms apply:
 
 A Mac with Apple silicon (M1 or later). The client does not run on a Mac with an Intel processor, on Windows or on Linux. [Set up the CLI](../guides/cli/set-up.md#before-you-start) names what else you need.
 
+## Do I need to update the client?
+
+No. The client updates itself, from the first version after 0.1.54. [Update](../guides/cli/manage.md#update) says how to update now, and how to move from an older version. An admin can [turn automatic updates off](../admin/invite-teammates.md#turn-automatic-cli-updates-off).
+
 ## Which agents does Switchbak support?
 
-Claude Code, Codex, Cursor, Gemini CLI and OpenCode. [Supported agents](../guides/cli/set-up.md#supported-agents) names where each keeps its session files.
+Claude Code, Codex, Grok Build, Gemini CLI and OpenCode. [Supported agents](../guides/cli/set-up.md#supported-agents) names where each keeps its session files.
 
 ## Who can read my sessions?
 

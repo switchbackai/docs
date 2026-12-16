@@ -1,6 +1,6 @@
 ---
 title: Members of your organization
-description: See the members of your organization, change a role, remove a member, invite a member, and choose who reads sessions.
+description: See the members of your organization, change a role, remove a member, invite a member, choose who reads sessions, and turn automatic CLI updates off.
 sidebar:
   label: "Invite Teammates"
   order: 1
@@ -27,6 +27,15 @@ The Org tab of Settings has the switch "Teammates read Sessions". Only an admin 
 A change applies to the sessions that exist and to new sessions, so the switch asks you to confirm each change. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the full rules.
 
 GitHub access does not add a removed member again. The login page of that person says "An admin removed you from <organization>".
+
+## Turn automatic CLI updates off
+
+Each Mac updates the CLI by itself. The Org tab of Settings has the switch "Update the CLI automatically". Only an admin changes it. It is on by default.
+
+- On: each Mac looks for a new version every 12 hours and installs it with Homebrew
+- Off: no Mac updates itself. Each person runs `switchbak update`, or you install the new version with your own tools, for example MDM
+
+The Members tab shows the version of each member's client. It marks an old version with UPDATE, and shows why an update failed and how to correct it. A Mac with version 0.1.54 or older cannot update itself, so its owner [upgrades once by hand](../guides/cli/manage.md#if-you-have-version-0154-or-older).
 
 ## Invite a member
 

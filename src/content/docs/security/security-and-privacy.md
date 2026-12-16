@@ -27,6 +27,7 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - The name of your Mac. Each file is known to the server as `<host name>:<absolute path>`.
 - Your email, once, only when a Switchbak operator enrolled you without GitHub. It identifies you within your organization. The server does not verify it.
 - The release version of the client, on each request.
+- The result of the last automatic update of the client: the version, whether it worked, the time, and a short reason code if it failed. It holds no path and no output of a command.
 
 ### What the client does not read or send
 
@@ -34,6 +35,15 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - Keystrokes, the clipboard, the screen, your browser, other applications.
 - Telemetry. The client sends none of its own.
 - Traces of its own requests, unless `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` was set in the shell that ran setup. Then each request sends a span to that address.
+
+### What the client installs
+
+The client updates itself. An update installs only the Switchbak client, as the Homebrew formula `switchbackai/tap/switchbak`, from the public repository `switchbackai/homebrew-tap` on GitHub. Homebrew runs the installation as your user, without `sudo`.
+
+- The server names the version to install. An automatic update installs no other version, and does not go back to an older one.
+- Before it installs, the client checks that the program has a valid Apple Developer ID signature of Switchbak (team `59W86W46NM`). If the check fails, it installs nothing and reports the failure.
+- Homebrew also compares the download with the checksum in the formula.
+- An admin can [turn automatic updates off](../admin/invite-teammates.md#turn-automatic-cli-updates-off) for the organization. A Mac that is logged out does not update itself.
 
 ### Secrets
 
@@ -59,6 +69,12 @@ They do not mask:
 Masking does not find every secret, so keep secrets out of your sessions.
 
 To turn off one kind of masking on your Mac, name it in `~/.config/switchbak/unmask.conf`. The names are `aws_access_key`, `aws_secret_key`, `gcp_api_key`, `private_key`, `jwt`, `bearer`, `github_token`, `anthropic_key`, `openai_key`, `slack_token`, `slack_webhook` and `env_secret`. `switchbak status` prints an `unmasked` line with the names that you turned off.
+
+### Receipts that an agent reads
+
+An agent can read Receipts through the Switchbak MCP server. A Receipt quotes the sessions of other people, and the agent records the answer in its own session file. The warehouse masks the text of each answer before it stores the upload, so an erased session does not stay in the session of an agent that read its Receipt. You cannot turn this mask off.
+
+The mask covers the answer as the MCP server gave it. It does not cover what the agent writes about the answer: a paraphrase, or a quote that the agent copies into a reply or a file, stays in the session.
 
 ### What stays on your Mac
 
@@ -128,7 +144,7 @@ The Audit Service keeps no copy of a session. It reads the session in memory, an
 
 ### The GitHub App
 
-After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It reads no repository contents, issues or members. For each pull request, it writes one check run and one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. When "Teammates read Sessions" is off, the check run and the comment leave out the Intent quote. The check and the comment link to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
+After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request, it writes one check run and one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the check run and the comment leave it out when the repository is public, when GitHub does not say if the repository is private, and when "Teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The check and the comment link to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
 
 ### Backups
 

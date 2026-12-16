@@ -42,6 +42,7 @@ Login also accepts `-agents`, `-root` and `-yes`, and passes them to setup.
 | `switchbak whoami`       | Prints the accounts that this Mac is logged in as, and the workspace.               |
 | `switchbak next`         | Shows your next setup step, who does it, and the command to run.                    |
 | `switchbak next -json`   | The same as JSON. `step` is `done` when setup is complete.                          |
+| `switchbak update`       | Checks the signature of the newest release, and installs it with Homebrew.          |
 | `switchbak version`      | Prints the installed release.                                                       |
 
 ## Audits
@@ -56,6 +57,12 @@ Login also accepts `-agents`, `-root` and `-yes`, and passes them to setup.
 | `switchbak audit -json <path>`   | The Audit as JSON. Exits non-zero until the Audit is done.                 |
 | `switchbak notify on`, `off`     | Turns notifications for failed Audits on or off.                           |
 | `switchbak notify`               | Shows whether notifications are on.                                        |
+
+## Coding agents
+
+| Command         | What it does                                                                                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `switchbak mcp` | Gives a coding agent the Switchbak tools. Your agent starts it, so you don't run it yourself. See [Let Claude Code ask why](manage.md#let-claude-code-ask-why) to set it up. |
 
 ## Uploads and removal
 

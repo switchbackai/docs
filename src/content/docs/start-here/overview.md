@@ -13,7 +13,6 @@ Switchbak captures your AI coding sessions, normalizes them into a unified forma
 4. [Security](../security/security-and-privacy.md): what the client sends, where each copy of a session is held, and what erase removes
 5. [Resources](../resources/glossary.md): the glossary, the FAQ, and how to get help
 
-
-Supported agents: Claude Code, Codex, Cursor, Gemini CLI, and OpenCode
+Supported agents: Claude Code, Codex, Grok Build, Gemini CLI, and OpenCode
 
 Switchbak is in beta. The [FAQ](../resources/faq.md#what-are-the-terms-of-the-beta) names the terms.
