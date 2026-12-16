@@ -1,6 +1,6 @@
 ---
 title: Members of your organization
-description: See the members of your organization, change a role, remove a member, invite a member, choose who reads sessions, and turn automatic CLI updates off.
+description: See the members of your organization, change a role, remove a member, invite a member, choose who reads sessions, and turn automatic CLI updates or client health reports off.
 sidebar:
   label: "Invite Teammates"
   order: 1
@@ -22,7 +22,7 @@ A Contributor reads sessions as the read policy allows. An Admin also manages th
 The Org tab of Settings has the switch "Teammates read Sessions". Only an admin sees it and changes it. It is on by default.
 
 - On: a member reads in full each session that a Receipt on a pull request pins, and reads the other sessions as metadata
-- Off: only the author of a session and the Auditors read it. The GitHub check and comment leave out the Intent quote
+- Off: only the author of a session and the Auditors read it. The GitHub comment leaves out the Intent quote
 
 A change applies to the sessions that exist and to new sessions, so the switch asks you to confirm each change. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the full rules.
 
@@ -36,6 +36,15 @@ Each Mac updates the CLI by itself. The Org tab of Settings has the switch "Upda
 - Off: no Mac updates itself. Each person runs `switchbak update`, or you install the new version with your own tools, for example MDM
 
 The Members tab shows the version of each member's client. It marks an old version with UPDATE, and shows why an update failed and how to correct it. A Mac with version 0.1.54 or older cannot update itself, so its owner [upgrades once by hand](../guides/cli/manage.md#if-you-have-version-0154-or-older).
+
+## Turn client health reports off
+
+Each Mac tells Switchbak when it cannot upload. The Org tab of Settings has the switch "Report client health to Switchbak". Only an admin changes it. It is on by default.
+
+- On: each Mac reports if its services run, the time of its last upload and an error code. [The client health report](../security/security-and-privacy.md#the-client-health-report) names each field
+- Off: Switchbak deletes the reports of the workspace and keeps no new one. Each Mac stops within one hour
+
+The security log records each change.
 
 ## Invite a member
 

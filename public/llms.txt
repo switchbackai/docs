@@ -1,6 +1,6 @@
 # Switchbak
 
-> Switchbak carries the sessions of AI coding agents (Claude Code, Codex, Grok Build, Gemini CLI, OpenCode) from a Mac to the warehouse of an organization. Each pull request then gets a Receipt: a check run and a comment that record the sessions behind the change.
+> Switchbak carries the sessions of AI coding agents (Claude Code, Codex, Grok Build, Gemini CLI, OpenCode) from a Mac to the warehouse of an organization. Each pull request then gets a Receipt: a comment that records the sessions behind the change.
 
 - The client runs only on a Mac with Apple silicon. It does not run on an Intel Mac, on Windows or on Linux.
 - Install with `brew install switchbackai/tap/switchbak`, then run `switchbak login` and sign in with GitHub or Google (`switchbak login --device` on a machine with no browser). The first login of a new person asks for a workspace: Personal (the person alone; Receipts on the repositories of their own GitHub account) or Team (an organization workspace with members; Receipts on the repositories of a GitHub organization). The type does not change later. A person whose GitHub organization is already on Switchbak is offered to join it instead. The uploads start when login ends. The Profile page of app.switchbak.dev links GitHub and Google to one account. It needs no GitHub App.

@@ -49,6 +49,6 @@ Settings, Integrations then shows each GitHub account that the App is installed 
 
 ![The Integrations tab of Settings: the GitHub App is installed on acme with two selected repositories, with Configure, Connect another organization and Refresh](github/integrations.png)
 
-The Receipt check and the Receipt comment appear on the next push to a pull request in a chosen repository.
+The Receipt comment appears on the next push to a pull request in a chosen repository.
 
 When the GitHub account is already connected to the Switchbak organization of your team, connect offers to join that organization.

@@ -31,7 +31,7 @@ You and the Auditors of your organization read your sessions in full. With the s
 
 ## Who can see the Receipt on a pull request?
 
-Everyone who can see the pull request can see the check run and the comment. Only a signed-in member of your organization can open the Receipt on `app.switchbak.dev`. See [The GitHub App](../security/security-and-privacy.md#the-github-app).
+Everyone who can see the pull request can see the comment. Only a signed-in member of your organization can open the Receipt on `app.switchbak.dev`. See [The GitHub App](../security/security-and-privacy.md#the-github-app).
 
 ## Why does my pull request have no Receipt?
 

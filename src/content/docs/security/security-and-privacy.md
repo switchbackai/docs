@@ -28,13 +28,29 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - Your email, once, only when a Switchbak operator enrolled you without GitHub. It identifies you within your organization. The server does not verify it.
 - The release version of the client, on each request.
 - The result of the last automatic update of the client: the version, whether it worked, the time, and a short reason code if it failed. It holds no path and no output of a command.
+- The health of the client: whether its two background services run, the time of the last upload, and one of four error codes. [The client health report](#the-client-health-report) names each field.
 
 ### What the client does not read or send
 
 - Anything outside the watched paths. There is no default watch list.
 - Keystrokes, the clipboard, the screen, your browser, other applications.
-- Telemetry. The client sends none of its own.
+- Which commands you run, or how you use the client. The client sends no telemetry other than the client health report.
 - Traces of its own requests, unless `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` was set in the shell that ran setup. Then each request sends a span to that address.
+
+### The client health report
+
+The client tells the server when it cannot upload, so that Switchbak can find a broken client. The report holds four fields and nothing more:
+
+- **The state of the watcher**, the service that uploads: running, stopped or unknown.
+- **The state of the repos agent**, the service that finds your checkouts: running, stopped or unknown.
+- **The time of the last upload** that the server accepted.
+- **The present error**, as one code, or none: a service stopped, the server refused the last upload, the client could not read or prepare the last upload, or the client can read none of the watched folders.
+
+The report holds no path, host name, command, error text or session data. The server refuses a report with any other field or code. The client sends it when a state or the error changes, and once a day. The server keeps only the last report of each login, with your user and your workspace, and Switchbak reads it.
+
+An admin can [turn the report off](../admin/invite-teammates.md#turn-client-health-reports-off) for the workspace. The server then deletes the reports that it holds and keeps no new one. Each client stops within one hour.
+
+Switchbak also sees when a Mac is signed out, from the login records that the server keeps. The setting hides that from the same view too.
 
 ### What the client installs
 
@@ -80,7 +96,7 @@ The mask covers the answer as the MCP server gave it. It does not cover what the
 
 | Where                                | What                                                                                       |
 | ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `~/.config/switchbak`                | The watch list, the roots, the checkout table and the host name.                           |
+| `~/.config/switchbak`                | The watch list, the roots, the checkout table, the host name and the last health report.   |
 | `~/Library/Logs`                     | The log of the watcher.                                                                    |
 | The login keychain, item `switchbak` | The refresh token and the id of your installation. The token is replaced at each exchange. |
 
@@ -157,7 +173,7 @@ The Audit Service keeps no copy of a session. It reads the session in memory, an
 
 ### The GitHub App
 
-After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request, it writes one check run and one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the check run and the comment leave it out when the repository is public, when GitHub does not say if the repository is private, and when "Teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The check and the comment link to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
+After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
 
 ### Backups
 
