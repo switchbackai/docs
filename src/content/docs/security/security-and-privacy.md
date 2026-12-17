@@ -28,7 +28,7 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - Your email, once, only when a Switchbak operator enrolled you without GitHub. It identifies you within your organization. The server does not verify it.
 - The release version of the client, on each request.
 - The result of the last automatic update of the client: the version, whether it worked, the time, and a short reason code if it failed. It holds no path and no output of a command.
-- The health of the client: whether its two background services run, the time of the last upload, and one of four error codes. [The client health report](#the-client-health-report) names each field.
+- The health of the client: whether its two background services run, the time of the last upload, and one of five error codes. [The client health report](#the-client-health-report) names each field.
 
 ### What the client does not read or send
 
@@ -44,7 +44,7 @@ The client tells the server when it cannot upload, so that Switchbak can find a 
 - **The state of the watcher**, the service that uploads: running, stopped or unknown.
 - **The state of the repos agent**, the service that finds your checkouts: running, stopped or unknown.
 - **The time of the last upload** that the server accepted.
-- **The present error**, as one code, or none: a service stopped, the server refused the last upload, the client could not read or prepare the last upload, or the client can read none of the watched folders.
+- **The present error**, as one code, or none: a service stopped, the watcher is blocked, for example by a macOS prompt that waits for an answer, the server refused the last upload, the client could not read or prepare the last upload, or the client can read none of the watched folders.
 
 The report holds no path, host name, command, error text or session data. The server refuses a report with any other field or code. The client sends it when a state or the error changes, and once a day. The server keeps only the last report of each login, with your user and your workspace, and Switchbak reads it.
 
