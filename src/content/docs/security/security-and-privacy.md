@@ -10,7 +10,7 @@ sidebar:
 Switchbak sends the session files of your AI coding agents to your organization's warehouse. This notice names what the client reads, what it sends, what it masks, where each copy is held, and what erase removes. It describes what the software does. The privacy policy and the terms are separate documents.
 
 1. [On your Mac](#1-on-your-mac): what the client reads, masks and keeps.
-2. [Where a session goes](#2-where-a-session-goes): the warehouse, who reads a session, the Audit Service, GitHub and the backups.
+2. [Where a session goes](#2-where-a-session-goes): the warehouse, who reads a session, the Audit Service, Claude, GitHub and the backups.
 3. [Erase](#3-erase): how to keep a session off the server, who erases, what erase removes, and what stays.
 
 ## 1. On your Mac
@@ -171,6 +171,15 @@ The warehouse sends each upload to the Audit Service, which reads the session an
 
 The Audit Service keeps no copy of a session. It reads the session in memory, answers, and keeps only a log of progress counts and errors for 30 days. To answer, it sends the masked text of the session to TypeSafe, the provider of the Jev decision model. TypeSafe keeps that text under its default terms. Switchbak has no zero data retention agreement with TypeSafe, and an erase does not reach the copy at TypeSafe.
 
+### Features that use Claude
+
+Two features send part of a session to Anthropic, which runs the Claude models. Both are off by default. A Switchbak operator turns each one on for a workspace:
+
+- **Work type**: labels each session, for example as a bug fix or a feature. It sends the start of your first three prompts, the paths of the edited files, the branch names and the commit subjects.
+- **Session summaries**: writes one or two sentences that help you find a session again. It sends excerpts of your prompts and of the agent's replies, with the session title, the repository, the directory, the edited files, and the tools and skills that the agent used.
+
+The warehouse masks secrets in this text before it sends it, with the rules in [Secrets](#secrets). Anthropic keeps the text under its default API terms, and an erase does not reach the copy at Anthropic.
+
 ### The GitHub App
 
 After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
@@ -200,4 +209,5 @@ These stay:
 - Your user and your organization. A removal by an admin, or a revoke by the operator of your organization, signs you out and keeps the record of you.
 - The backups until they expire, and the Receipts already posted on GitHub. The link of such a Receipt to `app.switchbak.dev` stops opening.
 - The copy that TypeSafe keeps of what the Audit Service sent it. See [The Audit Service](#the-audit-service).
+- The copy that Anthropic keeps, if your workspace uses a feature that sends it text. See [Features that use Claude](#features-that-use-claude).
 - The security log row of the erase.

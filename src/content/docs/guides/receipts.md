@@ -40,9 +40,9 @@ like this:
 > | Blast radius  | **High**   | `billing/payments`         |
 > | Rollback cost | **Low**    | A revert undoes every path |
 >
-> **Open in Switchbak** · **Recompute receipt**
+> **Open in Switchbak**
 >
-> <sub>Head 279268a · 1 Claude Code session</sub>
+> <sub>Head 279268a · 1 Claude Code session · Recompute</sub>
 
 ### Intent
 
@@ -83,10 +83,12 @@ in the app.
 
 ### Recompute a Receipt
 
-"Recompute receipt" opens the pull request in the app and asks you to confirm.
+"Recompute", at the end of the last line of the comment, opens the pull request
+in the app and asks you to confirm.
 Then Switchbak reads the pull request again, builds its Receipt again and
 updates the comment. It doesn't run a new Audit. Any member of your workspace
-can do this, and the page of each pull request in the app has the same button.
+can do this, and the Receipt tab of each pull request in the app has a
+"Recompute receipt" button.
 
 ## The Receipt page
 
@@ -97,9 +99,9 @@ isn't a member sees no Receipt.
 
 The link opens the page of the pull request, on its Receipt tab. The tab shows
 the latest Receipt, also when you open the link of an older Receipt. It has the
-intent, the history of what people asked for, the merge risk and the
-composition of the change. The Audit tab and the Files tab are beside it. The
-GitHub button opens the pull request.
+intent, the merge risk and the composition of the change. When people asked for
+more after the intent, it has that history too. The Audit tab and the Files tab
+are beside it. The GitHub button opens the pull request.
 
 ![The Receipt tab on app.switchbak.dev: pull request #7 of acme/api, its intent, its merge risk, and the Audit and Files tabs](../start-here/get-started/receipt.png)
 
