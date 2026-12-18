@@ -5,7 +5,16 @@ sidebar:
   order: 1
 ---
 
-Switchbak captures your AI coding sessions, normalizes them into a unified format, audits each one, attributes them to the changeset they created. A **Receipt**, the distilled, cited record, is produced that describes why a change looks the way it does. It holds the intent, constraints, decisions, redirects, negatives, open questions, each changed path matched to its cited reason, along with other data.
+Switchbak captures your AI coding sessions as the agent works, ties each one to the change it produced, and checks what the agent claimed against what it actually changed. The result is a record with every pull request, a verified record of the intent, constraints, and decisions behind the change, with every changed file matched to the reason it changed.
+
+What that gets you:
+
+- **Review with the full story** - reviewers see what the agent was asked to do, what it decided, and whether it stayed in scope, not just the final diff
+- **Catch what the agent got wrong** - Switchbak flags claims the evidence contradicts, like "I ran the tests" when it didn't, and changes nobody asked for
+- **Decisions that stick** - intent, constraints and rejected alternatives stay with the code, so people and agents can look up why it's built that way before they change it
+- **One audit trail across every agent** - a record, tied to each change, across all your agent tools, for compliance reviews and incident post-mortems
+
+Where to go next:
 
 1. [Get started](get-started.md): install the client, log in, connect GitHub, and get your first Receipt
 2. [Guides](../guides/changesets/receipts.md): read the Receipt on a pull request, and run each command of the CLI
