@@ -5,6 +5,7 @@ import starlightLinksValidator from 'starlight-links-validator';
 import { existsSync } from 'node:fs';
 import { llmsTxt } from './plugins/llms-txt.mjs';
 import { remarkMdLinks } from './plugins/remark-md-links.mjs';
+import { remarkThemeImages } from './plugins/remark-theme-images.mjs';
 import { groups } from './plugins/sidebar.mjs';
 
 const docs = new URL('./src/content/docs/', import.meta.url);
@@ -74,7 +75,7 @@ export default defineConfig({
   site: 'https://docs.switchbak.dev',
   redirects,
   markdown: {
-    remarkPlugins: [remarkMdLinks],
+    remarkPlugins: [remarkMdLinks, remarkThemeImages],
   },
   integrations: [
     starlight({

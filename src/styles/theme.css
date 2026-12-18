@@ -212,3 +212,9 @@ header.header a[rel='me'] {
 header.header a[rel='me']:hover {
   color: var(--text-primary);
 }
+
+/* The picture of the other theme (plugins/remark-theme-images.mjs, EPD-918). */
+:root[data-theme='light'] .dark-only,
+:root:not([data-theme='light']) .light-only {
+  display: none;
+}
