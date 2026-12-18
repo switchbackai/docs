@@ -4,8 +4,8 @@ description: The Linear integration isn't available yet.
 sidebar:
   order: 4
   badge:
-    text: Coming soon
-    variant: note
+    text: Soon
+    variant: default
 ---
 
 The Linear integration isn't available yet. Today Switchbak connects to [GitHub](github.md).

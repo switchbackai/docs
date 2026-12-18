@@ -6,7 +6,7 @@ sidebar:
   order: 2
 ---
 
-<!-- Sources: services/app/src/changeset/ReceiptTab.tsx, History.tsx, Decisions.tsx, MergeRisk.tsx, Composition.tsx, Recompute.tsx. -->
+<!-- Sources: services/app/src/changeset/ReceiptTab.tsx, IntentNarrative.tsx, MergeRisk.tsx, Composition.tsx, Recompute.tsx. -->
 
 A Receipt is the record of the sessions behind a change at one head commit. Each Receipt covers one Changeset and pulls together every Session that produced it. A stored Receipt never changes. When the head or the sessions of a pull request change, it gets a new Receipt.
 
@@ -110,16 +110,16 @@ card says that it hasn't read them for an intent yet.
 #### History
 
 What people asked for after the first ask and what was decided, in the order of
-the Sessions and their turns. Each line has the picture of the person who said
-it, or a robot for the agent, then its kind, its text and its turn. Hover a kind
-to see what it means:
+the Sessions and their turns. A timeline joins the lines. Each line has the
+picture of the person who said it, or the logo of the agent, then its kind, its
+text and its turn. Hover a kind to see what it means:
 
-| Kind       | What it shows                                                                  |
-| ---------- | ------------------------------------------------------------------------------ |
-| Constraint | A limit that someone set.                                                      |
-| Redirect   | A change of course.                                                            |
-| Follow-up  | A new ask after the first one.                                                 |
-| Decision   | What was picked, by whom, and the option that lost when the Session names one. |
+| Kind       | What it shows                                                         |
+| ---------- | --------------------------------------------------------------------- |
+| Constraint | A limit that someone set.                                             |
+| Redirect   | A change of course.                                                   |
+| Follow-up  | A new ask after the first one.                                        |
+| Decision   | What was picked, and the option that lost when the Session names one. |
 
 A line can have two kinds when one turn says both. A change of course that is
 also a decision shows only as the Decision. "Show more" opens the rest of a long
@@ -152,9 +152,9 @@ kind:
 
 A rule on the path sets the kind.
 
-The table gives each kind's share and its added and removed lines. **Size** at
-the top right says how much there is to review. Generated files don't count
-toward it. **See files →** opens the [Files](files.md) tab.
+The table gives each kind's share and its added and removed lines. A line below
+it names the kinds with no changed file. **Size** at the top right says how much
+there is to review. Generated files don't count toward it. **See files →** opens the [Files](files.md) tab.
 
 ## Sections that come next
 
