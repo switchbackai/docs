@@ -29,12 +29,13 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - The release version of the client, on each request.
 - The result of the last automatic update of the client: the version, whether it worked, the time, and a short reason code if it failed. It holds no path and no output of a command.
 - The health of the client: whether its two background services run, the time of the last upload, and one of five error codes. [The client health report](#the-client-health-report) names each field.
+- The `switchbak` commands that you run: the name of each one, how it ended and how long it took. [The command records](#the-command-records) names each field.
 
 ### What the client does not read or send
 
 - Anything outside the watched paths. There is no default watch list.
 - Keystrokes, the clipboard, the screen, your browser, other applications.
-- Which commands you run, or how you use the client. The client sends no telemetry other than the client health report.
+- The commands that you run in your shell, or the arguments of a `switchbak` command. The client sends no telemetry other than the client health report, the command records and [the agent and the failed calls of MCP](#your-use-of-the-web-app).
 - Traces of its own requests, unless `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` was set in the shell that ran setup. Then each request sends a span to that address.
 
 ### The client health report
@@ -51,6 +52,24 @@ The report holds no path, host name, command, error text or session data. The se
 An admin can [turn the report off](../admin/workspace-policies.md#turn-client-health-reports-off) for the workspace. The server then deletes the reports that it holds and keeps no new one. Each client stops within one hour.
 
 Switchbak also sees when a Mac is signed out, from the login records that the server keeps. The setting hides that from the same view too.
+
+### The command records
+
+The client records each `switchbak` command that you run, so that Switchbak can see which commands fail and which help. A record holds seven fields and nothing more:
+
+- **The command**, as a name from a fixed list, for example `setup`. A word that is not a command is recorded as "unknown", and not as you typed it.
+- **How it ended**: started, succeeded or failed.
+- **The error**, as one of ten codes, for example "not signed in" or "unreachable".
+- **The time** it started.
+- **How long** it took.
+- **The version** of the client.
+- **A random number**, so that the server keeps a record once.
+
+A record holds no argument, path, host name, error text or session data. The server refuses a record with any other field or code. The client does not record its own background runs. When a coding agent starts the Switchbak MCP server, the client records that start.
+
+The records wait in a file on your Mac, 200 at most, until the client sends them. Records from before you sign in go to the workspace that you sign in to. The server keeps each record with your user, your Mac and your workspace, and Switchbak reads it. The server deletes each record after 365 days, and all of yours when your account is deleted. It keeps daily counts for each workspace, with no user.
+
+The setting of the [client health report](../admin/workspace-policies.md#turn-client-health-reports-off) also turns the command records off. The server then deletes those of the workspace, with their daily counts, and keeps no new one. Each client stops within one hour. It deletes the records that wait when it next signs in to the server.
 
 ### What the client installs
 
@@ -94,11 +113,11 @@ The mask covers the answer as the MCP server gave it. It does not cover what the
 
 ### What stays on your Mac
 
-| Where                                | What                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `~/.config/switchbak`                | The watch list, the roots, the checkout table, the host name and the last health report.   |
-| `~/Library/Logs`                     | The log of the watcher.                                                                    |
-| The login keychain, item `switchbak` | The refresh token and the id of your installation. The token is replaced at each exchange. |
+| Where                                | What                                                                                                                    |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `~/.config/switchbak`                | The watch list, the roots, the checkout table, the host name, the last health report and the command records that wait. |
+| `~/Library/Logs`                     | The log of the watcher.                                                                                                 |
+| The login keychain, item `switchbak` | The refresh token and the id of your installation. The token is replaced at each exchange.                              |
 
 `switchbak teardown` leaves all three. Delete them yourself.
 
@@ -120,8 +139,18 @@ The web app sends events to Switchbak's own server, and to no other service. Swi
 - **A Receipt**: its id, the kind of page that linked it, and whether you are its author.
 - **A session**: its id, its agent, and the kind of page that you came from.
 - **A finding that you open**: its id and the id of its Receipt.
+- **A click on a button, link, tab, menu item or switch** (`ui_clicked`): a fixed name for the control, for example "copy link", and the kind of page. Not the text on the control, what you type, or where your pointer is. Switchbak deletes each click after 365 days and keeps daily counts for each workspace, with no user.
 
-Two events come from outside the web app. When an agent calls a Switchbak tool over MCP, the event holds the name of the tool and whether it answered. It does not hold what the agent asked or what it got. When you sign out of the CLI, the event holds no more than its name, the time, your user and your workspace.
+Some events come from outside the web app. When an agent calls a Switchbak tool over MCP, the event holds:
+
+- The name of the tool, whether it answered, and a short reason code if it did not.
+- How long the call took, how many Receipts the answer has, and the size of the answer.
+- The name of the agent from a fixed list, for example Claude Code or Codex, and the version of the Switchbak client.
+- Whether your workspace has the repository that the agent asked about. Not the name of the repository.
+
+It does not hold what the agent asked or what it got. When a call cannot reach the server, the client counts it and sends the count later, with one of four codes: not signed in, refused, unreachable or server error. The [client health report](#the-client-health-report) setting of your workspace turns these counts off too. Switchbak deletes the events of MCP after 365 days and keeps the number of calls of each workspace for each day, with no user.
+
+When you sign out of the CLI, the event holds no more than its name, the time, your user and your workspace.
 
 An event holds no prompt, code, title or path from a session.
 

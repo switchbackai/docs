@@ -75,10 +75,10 @@ The [Members tab](invite-teammates.md#see-your-members) shows the client version
 
 ## Turn client health reports off
 
-Each Mac tells Switchbak when it can't upload. The Client health reports card of the Org tab has the switch "Report client health to Switchbak". It's on by default.
+Each Mac tells Switchbak when it can't upload, and which Switchbak commands a person runs. The Client health reports card of the Org tab has the switch "Report client health and commands to Switchbak". It's on by default.
 
-- On: each Mac reports if its services run, the time of its last upload and an error code. A report holds no path, command or session data. [The client health report](../security/security-and-privacy.md#the-client-health-report) names each field
-- Off: Switchbak deletes the reports of the workspace and keeps no new one. Each Mac stops within one hour
+- On: each Mac reports if its services run, the time of its last upload and an error code. It also reports the name of each `switchbak` command, how it ended and how long it took. A report holds no argument, path or session data. [The client health report](../security/security-and-privacy.md#the-client-health-report) and [the command records](../security/security-and-privacy.md#the-command-records) name each field
+- Off: Switchbak deletes the reports and the command records of the workspace and keeps no new one. Each Mac stops within one hour
 
 The Health tab of Settings shows the health of the workspace from these reports.
 
@@ -86,15 +86,15 @@ The Health tab of Settings shows the health of the workspace from these reports.
 
 Each change on this page writes a row to the security log, under the category Config:
 
-| Change                                 | Action in the security log                  |
-| -------------------------------------- | ------------------------------------------- |
-| Display Name                           | Workspace renamed                           |
-| Upload or remove the icon              | Icon changed, Icon removed                  |
-| Let teammates read Sessions            | Read policy change                          |
-| Update the CLI automatically           | Read policy change                          |
-| Report client health to Switchbak      | Read policy change                          |
-| Let GitHub org members join            | Auto-join change                            |
-| Add or remove an approved email domain | Email domain approved, Email domain removed |
+| Change                                         | Action in the security log                  |
+| ---------------------------------------------- | ------------------------------------------- |
+| Display Name                                   | Workspace renamed                           |
+| Upload or remove the icon                      | Icon changed, Icon removed                  |
+| Let teammates read Sessions                    | Read policy change                          |
+| Update the CLI automatically                   | Read policy change                          |
+| Report client health and commands to Switchbak | Read policy change                          |
+| Let GitHub org members join                    | Auto-join change                            |
+| Add or remove an approved email domain         | Email domain approved, Email domain removed |
 
 The Detail column names the setting and its new value, such as `Automatic CLI updates: off`. [The security log](../security/security-and-privacy.md#the-security-log) has the other categories and the filters.
 
