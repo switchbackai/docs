@@ -189,6 +189,18 @@ main:has(.sb-hero) > .content-panel {
   background-color: var(--signal-surface);
 }
 
+/* A sidebar badge ("Soon") is a small muted word, with no box. */
+.sidebar-content .sl-badge {
+  margin-inline-start: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
 /* A terminal block with no title drops its empty title bar and dots, so
    a one-line command takes one line. */
 .expressive-code .frame.is-terminal:not(.has-title) .header {
