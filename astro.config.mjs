@@ -12,9 +12,22 @@ const docs = new URL('./src/content/docs/', import.meta.url);
 // The sidebar is one group per folder (plugins/sidebar.mjs). A group shows only
 // once the release has synced its folder. Starlight gives each page previous
 // and next links in sidebar order.
+// A page that the next sync adds can be listed before it: a slug or folder
+// that is not synced yet is left out.
+const synced = (item) =>
+  item.slug
+    ? ['.md', '.mdx'].some((ext) => existsSync(new URL(item.slug + ext, docs)))
+    : item.autogenerate
+      ? existsSync(new URL(item.autogenerate.directory, docs))
+      : true;
+const present = (items) =>
+  items
+    .filter(synced)
+    .map((item) => (item.items ? { ...item, items: present(item.items) } : item))
+    .filter((item) => !item.items || item.items.length > 0);
 const sidebar = groups
   .filter(({ directory }) => existsSync(new URL(directory, docs)))
-  .map(({ label, directory, items }) => ({ label, items: items ?? [{ autogenerate: { directory } }] }));
+  .map(({ label, directory, items }) => ({ label, items: items ? present(items) : [{ autogenerate: { directory } }] }));
 
 // The old route of each page that moved (EPD-407, EPD-408), to its new route.
 const moved = {
@@ -45,11 +58,21 @@ const moved = {
   '/guides/cli/all-commands/': '/guides/cli/commands/',
   // The app renamed its Dashboard page to Signals.
   '/guides/dashboard/': '/guides/signals/',
+  // EPD-922: the docs tree of EPD-886.
+  '/guides/receipts/': '/guides/changesets/receipts/',
+  '/guides/accounts-and-workspaces/': '/guides/profile/',
 };
+
+// A redirect waits until the sync has removed the page at its old route.
+const redirects = Object.fromEntries(
+  Object.entries(moved).filter(([from]) =>
+    ['.md', '.mdx'].every((ext) => !existsSync(new URL(from.slice(1, -1) + ext, docs))),
+  ),
+);
 
 export default defineConfig({
   site: 'https://docs.switchbak.dev',
-  redirects: moved,
+  redirects,
   markdown: {
     remarkPlugins: [remarkMdLinks],
   },
