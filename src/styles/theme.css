@@ -78,6 +78,41 @@ main:has(.sb-hero) > .content-panel {
   border-top: 0;
 }
 
+/* A page with "On this page": that panel keeps one narrow width, and the
+   content takes the rest of the row, up to 52rem and centered. Starlight
+   gives the panel the width of the sidebar and half the spare room. */
+@media (min-width: 72rem) {
+  :root[data-has-sidebar][data-has-toc] {
+    --sl-content-width: 52rem;
+    --sb-toc-width: 14rem;
+  }
+  [data-has-sidebar][data-has-toc] .right-sidebar-container {
+    --sl-sidebar-width: var(--sb-toc-width);
+    flex-shrink: 0;
+    width: var(--sb-toc-width);
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--sb-toc-width));
+  }
+  /* The search box starts where the content starts. */
+  [data-has-sidebar][data-has-toc] header.header .header {
+    --__main-column-fr: max(
+      var(--sl-content-pad-x),
+      (100% + 2 * var(--sl-nav-pad-x) - var(--sl-content-inline-start) - var(--sb-toc-width) - var(--sl-content-width)) / 2
+    );
+  }
+}
+
+/* A table cell breaks between words, so a short column keeps its words
+   whole. Starlight breaks them anywhere. Long code can still break. */
+.sl-markdown-content :is(th, td) {
+  overflow-wrap: break-word;
+}
+.sl-markdown-content :is(th, td) code {
+  overflow-wrap: anywhere;
+}
+
 .sl-markdown-content :is(h1, h2, h3, h4, h5) {
   letter-spacing: -0.015em;
 }
