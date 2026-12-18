@@ -19,7 +19,7 @@ A Mac with Apple silicon (M1 or later). The client does not run on a Mac with an
 
 ## Do I need to update the client?
 
-No. The client updates itself, from the first version after 0.1.54. [Update](../guides/cli/manage.md#update) says how to update now, and how to move from an older version. An admin can [turn automatic updates off](../admin/invite-teammates.md#turn-automatic-cli-updates-off).
+No. The client updates itself, from the first version after 0.1.54. [Update](../guides/cli/manage.md#update) says how to update now, and how to move from an older version. An admin can [turn automatic updates off](../admin/workspace-policies.md#turn-automatic-cli-updates-off).
 
 ## Which agents does Switchbak support?
 
@@ -27,7 +27,7 @@ Claude Code, Codex, Grok Build, Gemini CLI and OpenCode. [Supported agents](../g
 
 ## Who can read my sessions?
 
-You and the Auditors of your organization read your sessions in full. With the setting "Teammates read Sessions" on, the default, the other members read a session in full when a Receipt on a pull request pins it, and read only its metadata until then. With the setting off, the other members cannot read your sessions. You can share a session with one named member from its Share button, and that member reads it in full. An admin can mark a session private, and can read a hidden session with a logged reason. A login of another organization cannot read them. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the rules.
+You and the Auditors of your organization read your sessions in full. With the setting "Let teammates read Sessions" on, the default, the other members read a session in full when a Receipt on a pull request pins it, and read only its metadata until then. With the setting off, the other members cannot read your sessions. You can share a session with one named member from its Share button, and that member reads it in full. An admin can mark a session private, and can read a hidden session with a logged reason. A login of another organization cannot read them. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the rules.
 
 ## Who can see the Receipt on a pull request?
 

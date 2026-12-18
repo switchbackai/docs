@@ -1,6 +1,6 @@
 ---
 title: Manage the CLI
-description: Keep a session on your Mac, give Claude Code the Switchbak tools, keep the CLI up to date, remove a session from the server, log out, log back in when your access ends, and remove the CLI from your Mac.
+description: Keep a session on your Mac, give your agent the Switchbak tools, keep the CLI up to date, remove a session from the server, log out, log back in when your access ends, and remove the CLI from your Mac.
 sidebar:
   order: 3
 ---
@@ -18,32 +18,9 @@ Switchbak sends a session soon after your agent writes it, so part of it may alr
 
 `switchbak pause`, `resume` and `erase` are gone. If you upgrade while uploads are paused, the sessions written during the pause stay on your Mac as ignored sessions, and uploads start again for the others.
 
-## Let Claude Code ask why
+## Let your agent ask why
 
-Claude Code can read the Receipts behind your code while it works. It gets two read-only tools from Switchbak:
-
-- `why` gives the intent and the decisions of the merged pull requests that changed a file.
-- `get_receipt` gives the Receipt of one pull request.
-
-These tools aren't available in every workspace yet.
-
-To add them, run this command once:
-
-```bash
-claude mcp add --scope user switchbak -- switchbak mcp
-```
-
-Claude Code then starts `switchbak mcp` itself, in each of your projects. It uses the login of this Mac, so there's no key to copy. For one project only, run the command in that project without `--scope user`.
-
-Then tell Claude Code when to use them. Add this line to your `CLAUDE.md`:
-
-```text
-Call the switchbak `why` tool before you change unfamiliar code.
-```
-
-To check the connection, run `/mcp` in Claude Code. If `switchbak` failed to connect, run `switchbak login`, then reconnect it from `/mcp`.
-
-To remove the tools, run `claude mcp remove --scope user switchbak`.
+Your coding agent can read the Receipts behind your code while it works. [MCP](../mcp.md) shows how to give it the `why` and `get_receipt` tools.
 
 ## Update
 
@@ -59,7 +36,7 @@ switchbak update
 
 This works even when you're logged out.
 
-Your Mac doesn't update itself while you're logged out, if an Admin [turned automatic updates off](../../admin/invite-teammates.md#turn-automatic-cli-updates-off), or if you pinned Switchbak in Homebrew.
+Your Mac doesn't update itself while you're logged out, if an Admin [turned automatic updates off](../../admin/workspace-policies.md#turn-automatic-cli-updates-off), or if you pinned Switchbak in Homebrew.
 
 ### If you have version 0.1.54 or older
 

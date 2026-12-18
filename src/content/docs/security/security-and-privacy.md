@@ -48,7 +48,7 @@ The client tells the server when it cannot upload, so that Switchbak can find a 
 
 The report holds no path, host name, command, error text or session data. The server refuses a report with any other field or code. The client sends it when a state or the error changes, and once a day. The server keeps only the last report of each login, with your user and your workspace, and Switchbak reads it.
 
-An admin can [turn the report off](../admin/invite-teammates.md#turn-client-health-reports-off) for the workspace. The server then deletes the reports that it holds and keeps no new one. Each client stops within one hour.
+An admin can [turn the report off](../admin/workspace-policies.md#turn-client-health-reports-off) for the workspace. The server then deletes the reports that it holds and keeps no new one. Each client stops within one hour.
 
 Switchbak also sees when a Mac is signed out, from the login records that the server keeps. The setting hides that from the same view too.
 
@@ -59,7 +59,7 @@ The client updates itself. An update installs only the Switchbak client, as the 
 - The server names the version to install. An automatic update installs no other version, and does not go back to an older one.
 - Before it installs, the client checks that the program has a valid Apple Developer ID signature of Switchbak (team `59W86W46NM`). If the check fails, it installs nothing and reports the failure.
 - Homebrew also compares the download with the checksum in the formula.
-- An admin can [turn automatic updates off](../admin/invite-teammates.md#turn-automatic-cli-updates-off) for the organization. A Mac that is logged out does not update itself.
+- An admin can [turn automatic updates off](../admin/workspace-policies.md#turn-automatic-cli-updates-off) for the organization. A Mac that is logged out does not update itself.
 
 ### Secrets
 
@@ -88,7 +88,7 @@ To turn off one kind of masking on your Mac, name it in `~/.config/switchbak/unm
 
 ### Receipts that an agent reads
 
-An agent can read Receipts through the Switchbak MCP server. A Receipt quotes the sessions of other people, and the agent records the answer in its own session file. The warehouse masks the text of each answer before it stores the upload, so an erased session does not stay in the session of an agent that read its Receipt. You cannot turn this mask off.
+An agent can read Receipts through the Switchbak [MCP server](../guides/mcp.md). A Receipt quotes the sessions of other people, and the agent records the answer in its own session file. The warehouse masks the text of each answer before it stores the upload, so an erased session does not stay in the session of an agent that read its Receipt. You cannot turn this mask off.
 
 The mask covers the answer as the MCP server gave it. It does not cover what the agent writes about the answer: a paraphrase, or a quote that the agent copies into a reply or a file, stays in the session.
 
@@ -139,13 +139,13 @@ The admins of your organization see each join on the members page. An admin can 
 
 ### Who reads a session
 
-Each member has one role: Contributor, Admin or Auditor. A new member is a Contributor. An admin changes a role on the Members tab. A session reads in one of these ways:
+Each member has one role: Contributor, Admin or Auditor. A new member is a Contributor. An admin changes a role on the Members tab. A session reads in one of these ways. [Sessions](../guides/sessions.md) shows what each one looks like in the app.
 
 - **Full**: the transcript, with its prompts and code, its Audit and its Receipt text.
-- **Metadata**: the title, repository, branch, changed files, models, time, cost and pull request. No transcript, Audit finding or Receipt text.
-- **Restricted**: the page says that the session is restricted, and nothing more.
+- **Metadata**: the title, repository, branch, changed files, models, time, cost and pull request. No transcript, Audit finding or Receipt text. The app marks the session Details only, and says "The transcript is hidden".
+- **Restricted**: the page says "This Session is restricted", and nothing more.
 
-The organization setting "Teammates read Sessions" is on by default. Only an admin changes it, on the Org tab of Settings, and each change asks for confirmation. A change applies to the sessions that exist and to new sessions. A session is attributed when a Receipt on a pull request pins it.
+The organization setting "Let teammates read Sessions" is on by default. Only an admin changes it, on the Org tab of Settings, and each change asks for confirmation. A change applies to the sessions that exist and to new sessions. A session is attributed when a Receipt on a pull request pins it.
 
 | Who reads                                     | Setting on | Setting off |
 | --------------------------------------------- | ---------- | ----------- |
@@ -155,15 +155,32 @@ The organization setting "Teammates read Sessions" is on by default. Only an adm
 | A Contributor or an Admin, attributed session | Full       | No access   |
 | A Contributor or an Admin, other session      | Metadata   | No access   |
 
-- The author of a session can share it with one named member from the Share button on the session page. That member reads it in full. Only the author shares a session: a member it is shared with cannot share it again. The author or an admin can remove a share.
-- An admin can mark a session private. A private session is restricted for each member except its author and the Auditors. A Receipt that pins it keeps its quotes. The mark removes the shares of the session, and the author cannot share it while it is private. When the admin removes the mark, the shares do not come back.
-- An admin can read a session that the policy hides. The admin gives a reason, and the read gives full access for that one page. This is break-glass.
-- The security log records each break-glass read with its reason, each Auditor read of a transcript, each share and each removal of a share, each private mark and each erase. It also records each change that an admin makes to the organization: roles, member removals, invite links, the name, the address, auto-join, approved email domains, the read policy and the GitHub connection.
+- The author of a session can share it with one named member: open Permissions, the lock at the top right of the session page, and use Add people. That member reads it in full. Only the author shares a session: a member it is shared with cannot share it again. The author or an admin can remove a share.
+- An admin can mark a session private, with Make private in the Danger zone of Permissions. A private session is restricted for each member except its author and the Auditors. A Receipt that pins it keeps its quotes. The mark removes the shares of the session, and the author cannot share it while it is private. When the admin removes the mark, the shares do not come back.
+- An admin can read a session that the policy hides, with Read with a reason. The admin gives a reason, and the read gives full access for that one page. This is break-glass.
+- [The security log](#the-security-log) records each break-glass read with its reason, each Auditor read of a transcript, each share and each removal of a share, each private mark and each erase. It also records each change that an admin makes to the organization: roles, member removals, invite links, the name, the address, auto-join, approved email domains, the read policy and the GitHub connection.
 - When GitHub removes the GitHub App, the security log records GitHub as the actor, with the GitHub login of the person who removed it.
-- Nobody can change or remove a row of the security log. Admins and Auditors read it in Settings, filter it by kind, person and session, and export it as CSV.
 - Aggregates, such as the cost of the workspace, count every session for every member.
 
 A person who joins a team from an organization of their own moves into the organization of the team. Their sessions of the last 24 hours go to the warehouse of the team, and the members of the team read them under the read policy. The move starts only when the person presses Approve. Their earlier organization is retired. Its other sessions stay in it, and the team cannot read them. Switchbak erases it 7 days after the move. Its Receipt links on pull requests stop opening at the move, because the earlier organization has no members. The backups that hold it expire 30 days after the erase.
+
+### The security log
+
+The security log records each privileged read of a session, and each change that an admin or an integration makes to the workspace. Nobody can change or remove a row. Admins and Auditors read it on the Security log tab of Settings. An Auditor sees only that tab.
+
+Each row has the time, the person and their role, the category, the action and a detail. When GitHub makes a change, such as an owner who uninstalls the App on GitHub, the person is GitHub, with the GitHub login of the owner.
+
+| Category     | Actions                                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Access       | Break-glass read, with its reason. Auditor read of a transcript. Transcript download                                                                                                                              |
+| Sharing      | Share, Unshare, Marked private, Unmarked private, Erase                                                                                                                                                           |
+| Members      | Role change, Member removed, Invite link made, Invite link revoked, Joined by invite link                                                                                                                         |
+| Config       | Read policy change, CLI updates change, Client health change, Workspace renamed, Address changed, Auto-join change, Email domain approved, Email domain removed, and each upload or removal of the workspace icon |
+| Integrations | GitHub connected, GitHub disconnected, GitHub installation moved here, GitHub account mismatch kept                                                                                                               |
+
+A row of Joined by invite link names the member, the link and its uses, such as `grace · Link 6f1c2a90 · 2 / 50 uses`.
+
+To filter the log, press Filters, and choose a Person, a Category or an Agent. With an agent, type a Session id to see the rows of one session. Each filter shows as a pill above the table: press its × to remove it. Download CSV exports the rows of the filter that you set. [What the security log records](../admin/workspace-policies.md#what-the-security-log-records) shows the tab, and the row of each policy.
 
 ### The Audit Service
 
@@ -182,7 +199,7 @@ The warehouse masks secrets in this text before it sends it, with the rules in [
 
 ### The GitHub App
 
-After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
+After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Let teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
 
 ### Backups
 

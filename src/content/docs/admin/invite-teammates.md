@@ -1,57 +1,51 @@
 ---
 title: Members of your organization
-description: See the members of your organization, change a role, remove a member, invite a member, choose who reads sessions, and turn automatic CLI updates or client health reports off.
+description: Invite teammates with a link, see the members of your organization, change a role, and remove a member.
 sidebar:
   label: "Invite Teammates"
   order: 1
 ---
 
-An admin of your organization sees its members, changes their roles and can remove a member. The person who made the organization is its first admin. To make one, choose Team at your [first login](../guides/accounts-and-workspaces.md#your-workspace), or at [app.switchbak.dev/signup](https://app.switchbak.dev/signup). A Personal workspace has one member, you, and makes no invite links.
+An admin of your organization invites teammates, changes their roles and can remove a member. The person who made the organization is its first admin. To make one, choose Team at your [first login](../guides/profile.md#your-workspace), or at [app.switchbak.dev/signup](https://app.switchbak.dev/signup). A Personal workspace has one member, you, and has no Members or Invites tab.
 
-1. Sign in at [app.switchbak.dev](https://app.switchbak.dev)
-2. Open the menu of your avatar, choose Settings, and open the Members tab. The tab shows the role and the client of each member
-3. To change a role, choose Contributor, Admin or Auditor next to a member. The organization keeps at least one admin
-4. Press Remove next to a member, and confirm. Remove signs the member out at once
-
-![The Members tab of Settings: each member with a role, the client they installed, and Remove](invite-teammates/members.png)
-
-A Contributor reads sessions as the read policy allows. An Admin also manages the organization, marks sessions private, erases sessions and reads a hidden session with a reason. An Auditor reads every session in full and the security log, and manages nothing. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the rules.
-
-## Choose who reads sessions
-
-The Org tab of Settings has the switch "Teammates read Sessions". Only an admin sees it and changes it. It is on by default.
-
-- On: a member reads in full each session that a Receipt on a pull request pins, and reads the other sessions as metadata
-- Off: only the author of a session and the Auditors read it. The GitHub comment leaves out the Intent quote
-
-A change applies to the sessions that exist and to new sessions, so the switch asks you to confirm each change. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the full rules.
-
-GitHub access does not add a removed member again. The login page of that person says "An admin removed you from <organization>".
-
-## Turn automatic CLI updates off
-
-Each Mac updates the CLI by itself. The Org tab of Settings has the switch "Update the CLI automatically". Only an admin changes it. It is on by default.
-
-- On: each Mac looks for a new version every 12 hours and installs it with Homebrew
-- Off: no Mac updates itself. Each person runs `switchbak update`, or you install the new version with your own tools, for example MDM
-
-The Members tab shows the version of each member's client. It marks an old version with UPDATE, and shows why an update failed and how to correct it. A Mac with version 0.1.54 or older cannot update itself, so its owner [upgrades once by hand](../guides/cli/manage.md#if-you-have-version-0154-or-older).
-
-## Turn client health reports off
-
-Each Mac tells Switchbak when it cannot upload. The Org tab of Settings has the switch "Report client health to Switchbak". Only an admin changes it. It is on by default.
-
-- On: each Mac reports if its services run, the time of its last upload and an error code. [The client health report](../security/security-and-privacy.md#the-client-health-report) names each field
-- Off: Switchbak deletes the reports of the workspace and keeps no new one. Each Mac stops within one hour
-
-The security log records each change.
+To open Settings, sign in at [app.switchbak.dev](https://app.switchbak.dev). Press the name of your workspace at the top of the sidebar, or your avatar at the bottom, and choose Workspace settings. [Workspace policies](workspace-policies.md#open-settings) has more.
 
 ## Invite a member
 
 The Invites tab of Settings makes invite links. A person who opens a link joins as a Contributor, until the link expires, runs out of uses or you revoke it.
 
-- Invite links: set the days and the uses, and press Create link. Press Revoke to end a link
-- Auto-join: a member of the GitHub organization that installed Switchbak joins with no link
-- Auto-approve an email domain: a link set to Approved domains only admits only a verified email of that domain
+1. Open the Invites tab
+2. Under Invite links, choose the days in Expires after, from 1 to 90, and the uses in Max uses, from 1 to 250
+3. Press Create link, and copy the link. The page shows it once, so send it to your teammates now
+4. To end a link, press Revoke next to it, and confirm. The members who joined with it stay
 
-![The Invites tab of Settings: Create link with its options, the invite links, Let GitHub org members join, and the approved email domains](invite-teammates/invites.png)
+Active links lists each link that still admits a person, with its days left and its uses. Inactive links lists the links that expired, ran out of uses or that you revoked. The security log records each link that you make or revoke, and each join by a link.
+
+![The Invites tab of Settings: Expires after, Max uses and Create link, two active links with their days left and uses, the inactive links, Auto-join, and the approved email domains](invite-teammates/invites.png)
+
+The same tab holds Auto-join, which lets the members of your GitHub organization join with no link, and Approved email domains. [Let your GitHub organization join](workspace-policies.md#let-your-github-organization-join) has the steps.
+
+## See your members
+
+The Members tab of Settings lists each member of the organization:
+
+- Member: the GitHub login of the member, or their email
+- Role: Contributor, Admin or Auditor. No seat when the member has no seat of the workspace
+- Client: the version of the CLI on the member's Mac, or None. UPDATE marks an old version. UPDATE FAILED marks an update that failed: press it to see why, and how to correct it
+
+![The Members tab of Settings: each member with a role, the version of their client, and Remove](invite-teammates/members.png)
+
+To change a role, choose Contributor, Admin or Auditor next to a member. The organization keeps at least one admin.
+
+- Contributor: records sessions and reads the work of the workspace, as the read policy allows
+- Admin: also manages members, invites, integrations and policies, marks sessions private, erases sessions and reads a hidden session with a reason
+- Auditor: reads every session in full and the security log, and manages nothing
+
+[Choose who reads sessions](workspace-policies.md#choose-who-reads-sessions) sets the read policy. [Who reads a session](../security/security-and-privacy.md#who-reads-a-session) has the rules.
+
+## Remove a member
+
+1. On the Members tab, press Remove next to the member
+2. Press Remove again to confirm
+
+The member loses access to the workspace at once, and each CLI of theirs is signed out. An invite link lets them join again. GitHub access doesn't add a removed member again: the login page of that person says "An admin removed you from <organization>".

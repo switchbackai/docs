@@ -64,9 +64,9 @@ Login also accepts `-agents`, `-root` and `-yes`, and passes them to setup.
 
 ## Coding agents
 
-| Command         | What it does                                                                                                                                                                 |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `switchbak mcp` | Gives a coding agent the Switchbak tools. Your agent starts it, so you don't run it yourself. See [Let Claude Code ask why](manage.md#let-claude-code-ask-why) to set it up. |
+| Command         | What it does                                                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `switchbak mcp` | Gives a coding agent the Switchbak tools. Your agent starts it, so you don't run it yourself. See [MCP](../mcp.md) to set it up. |
 
 ## Uploads and removal
 

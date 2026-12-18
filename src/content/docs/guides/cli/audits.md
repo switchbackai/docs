@@ -19,6 +19,10 @@ Read what the audit of your newest session found:
 
 Run that command. It prints the Verdict, how many Findings there are, and one line for each Finding. If the Audit isn't finished yet, the command waits for it, for up to 20 minutes. Use `-limit` to change how long it waits, for example `-limit 5m`.
 
+The Verdict is pass, review or fail. A Critical finding fails the Audit, a Major one asks for review, and a Minor one changes nothing. See [How severity sets the result](../changesets/audit.md#how-severity-sets-the-result).
+
+The terminal doesn't print the severity yet. It starts each line with an older label: `fix`, `ask`, `undecided`, `experimental` or `claim`. A `claim` line is a claim of the agent that its own tool results don't back. To see each finding with its severity and category, open the Audit tab of the pull request in the app. See [Audit](../changesets/audit.md).
+
 ## See how far each session is
 
 `switchbak list` shows your recent sessions, newest first. The last column says how far each one is:
@@ -88,7 +92,7 @@ If the Audit of your newest session failed, `switchbak status` says so under the
 
 ## Get notified
 
-The background service can show a macOS notification when an Audit has a `fail` Verdict or a `fix` Finding. Notifications are off until you turn them on:
+The background service can show a macOS notification when an Audit has a `fail` Verdict, a `fix` Finding or a `claim` Finding. The notification counts them, for example "Audit: verdict fail, 2 to fix, 1 said vs did". Notifications are off until you turn them on:
 
 ```bash
 switchbak notify on       # turn notifications on

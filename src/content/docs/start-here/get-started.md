@@ -17,7 +17,7 @@ sidebar:
   label: "Get Started"
   order: 2
 next:
-  link: /guides/receipts/
+  link: /guides/changesets/receipts/
   label: Receipts
 ---
 

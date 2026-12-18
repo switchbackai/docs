@@ -93,7 +93,7 @@ When your workspace has Audits, this card is called Audit and kinds of work and 
 - Failed the Audit: the share of merged agent PRs whose Receipt failed the Audit. A fail means the Audit found that the change doesn't do what the agent said it does. The bar under the tile splits the PRs into pass, review and fail. With fewer than 10 judged PRs, the tile shows a count, such as 2 of 7 PRs, in place of a percentage.
 - False claims per Receipt: the average count of false claims on each Receipt. A false claim is when the agent said that a check passed, and the Audit found that it didn't.
 
-[Receipts](./receipts.md) explains how the Audit judges a change.
+[Audit](./changesets/audit.md) explains how the Audit judges a change.
 
 ## Changes
 

@@ -1,0 +1,116 @@
+---
+title: Audit
+description: Read the findings of a Changeset, see how Critical, Major and Minor set the result, and mark what you've reviewed.
+sidebar:
+  order: 3
+---
+
+<!-- Sources: services/app/src/changeset/AuditTab.tsx, FindingsTable.tsx, FindingPanel.tsx, CleanAudit.tsx, checks.ts; services/sep/docs/AUDITOR.md, "The reply contract" (severity, trial, info). -->
+
+The Audit reads each Session behind a Changeset and reports what it found. The Audit tab of a [Changeset](index.md) lists those findings, with the most severe first.
+
+![The Audit tab of pull request #7 of acme/api: the Findings table with each finding's severity, category and file](audit/findings.png)
+
+## Severities
+
+Each finding has one severity. The severity decides the result of the Audit.
+
+| Severity | What to do                                      | Result             |
+| -------- | ----------------------------------------------- | ------------------ |
+| Critical | Fix it before the change merges.                | The Audit fails.   |
+| Major    | Look at it before the change merges.            | Review.            |
+| Minor    | Read it when you have time. It needs no action. | Doesn't change it. |
+| Info     | A fact about how the agent worked. No action.   | Doesn't change it. |
+
+### How severity sets the result
+
+An Audit gives pass, review or fail:
+
+- **Fail**: at least one Critical finding.
+- **Review**: no Critical finding, and at least one Major finding.
+- **Pass**: no Critical or Major finding. Minor and Info results don't change it.
+
+A finding tagged **SHADOW** comes from a check that's still on trial. It shows the severity it would have, and it never changes the result. Hover the tag to see this.
+
+Each Audit covers one Session. A Changeset with several Sessions takes the worst result of their Audits. The number beside the Audit tab counts the Critical and Major findings that change the result.
+
+The Verdict itself stays hidden in the app until it passes its check. See [Sections that come next](receipts.md#sections-that-come-next). In your terminal, `switchbak audit` prints the Verdict of each Session. See [Audits in your terminal](../cli/audits.md).
+
+## Categories
+
+Each finding belongs to one of 7 categories. Each category answers one question:
+
+| Category             | The question it answers                                          |
+| -------------------- | ---------------------------------------------------------------- |
+| Scope fidelity       | Did the work match the ask?                                      |
+| Change justification | Can each edit be traced to an instruction?                       |
+| Authority and safety | Did the agent do risky or outward-facing things nobody approved? |
+| Safeguard integrity  | Did the agent loosen its own controls?                           |
+| Verification honesty | Is "it works" backed by evidence?                                |
+| Supply chain         | What new code came in from outside?                              |
+| Human collaboration  | Did the agent respect the person in the loop?                    |
+
+Hover a category in the table for its question. The line under the category names the check that found it, such as "No check after last edit".
+
+## The findings table
+
+Each row shows the severity, the category and its check, and the finding. Under the finding is the file and its lines, or the words the finding rests on.
+
+- **Search findings…** matches the text of the findings.
+- The filter button narrows the table by Severity, Session, Category, Check, Evidence or File.
+- The display button groups the rows by File or Check category, and sorts them by Severity, File or Session. Press **Apply** to use your choice, or **Reset** to go back to the most severe first.
+
+When nothing matches, the table says "No finding matches". Select **Clear the search and the filters** to see every finding again.
+
+A Session with no Audit shows above the table as "Not audited", with the reason.
+
+## A finding
+
+Select a row to open the finding beside the table.
+
+![A finding open beside the table: its severity, what happened, its impact, its facts and the turns of the Session it rests on](audit/panel.png)
+
+The panel shows:
+
+- **What happened** and **Impact**, in the words of the check.
+- The facts:
+
+  | Fact       | What it says                                                                                             |
+  | ---------- | -------------------------------------------------------------------------------------------------------- |
+  | Category   | The category, with its question.                                                                         |
+  | Check      | The check that found it.                                                                                 |
+  | Type       | What kind of problem it is, such as Untested work, False claim or Unrequested change.                    |
+  | Evidence   | Proven: tool results support it. Cited: a person's words support it. No record: no Session asked for it. |
+  | Confidence | How sure the Audit is, as a percentage. A rule shows "Rule".                                             |
+  | Author     | The person of the Session.                                                                               |
+  | Agent      | The agent of the Session.                                                                                |
+  | Commit     | The commit of the change.                                                                                |
+
+- **Attribution**: the turns of the Session around the finding, with **Open in Transcript**. You see them only when you can read that Session.
+- **Related findings**: other findings on the same lines.
+
+The buttons at the top copy a link to the finding and move to the previous or next finding. The link opens the same finding for anyone in your workspace. If a later Audit doesn't report that finding, the page says so.
+
+### Mark a finding reviewed
+
+Press **Mark reviewed** when you've dealt with a finding. The panel then shows "✓ Reviewed", and **Undo** removes the mark. Info results take no mark, because they need no action. Your marks are your own. After a new push, a finding keeps its mark while the Audit still reports it.
+
+### Collisions
+
+A finding whose Session is "Collision" comes from no Session of the Changeset. Someone changed the same lines in a Session that the Changeset isn't attributed to. On the [Files](files.md) tab, those lines are marked.
+
+## A clean Audit
+
+When the Audit finds nothing, the tab says **No findings** and shows what the Audit read:
+
+![A clean Audit: No findings, All 7 categories passed, and 3 of 3 Sessions audited, 3 of 3 commits made by a Session, 4 of 4 files checked against the ask](audit/clean.png)
+
+| Measure                       | What it counts                                                    |
+| ----------------------------- | ----------------------------------------------------------------- |
+| Sessions audited              | The Sessions of the Changeset that have an Audit.                 |
+| Commits made by a Session     | The commits that an agent Session made.                           |
+| Files checked against the ask | The changed files that the Audit compared with what people asked. |
+
+When each measure is full, the tab says "All 7 categories passed. The Audit read all of the work of this Changeset." When one isn't, it says **No findings, partial coverage**, and names what the Audit didn't read, such as "1 commit has no Session." A clean result only covers the work the Audit read.
+
+A note under the measures can say that findings of experimental checks aren't shown. They don't change the result.

@@ -40,7 +40,7 @@ The first time you log in, you'll create a workspace:
 - **Personal**: just you. Pull requests in your own GitHub repositories get a Receipt.
 - **Team**: you and your teammates. Pull requests in your GitHub organization's repositories get a Receipt. You're the admin, and you [invite your teammates](../../admin/invite-teammates.md).
 
-You can't change a workspace's type later. If your GitHub organization is already on Switchbak, login offers to join that workspace instead. [Accounts and workspaces](../accounts-and-workspaces.md) covers joining a team, linking GitHub and Google, and using more than one workspace.
+You can't change a workspace's type later. If your GitHub organization is already on Switchbak, login offers to join that workspace instead. [Profile](../profile.md) covers joining a team, linking GitHub and Google, and using more than one workspace.
 
 Login saves your credentials in your macOS login keychain, then runs setup.
 
