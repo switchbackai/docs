@@ -22,7 +22,7 @@ Ask "what did PR 412 decide about retries?", and it calls `get_receipt` with the
 - Each answer is about the whole change, not about one line of the file.
 - The answer follows the file back through its renames.
 - You get only what you can read in the app. A Session that the read policy hides gives no text.
-- Some sections show only after they pass their check, as on the [Receipt](changesets/receipts.md). The answer says how far to trust each one.
+- An answer can hold sections that no one has validated yet, such as the decisions and the constraints. It marks each one `shadow`. Confirm it in the code, or with the person who did the work, before you rely on it.
 - The tools quote recorded sessions, and mark the quote as data, so your agent doesn't take it as instructions.
 
 ## Add the tools to Claude Code
