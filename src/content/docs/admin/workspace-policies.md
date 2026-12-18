@@ -86,16 +86,16 @@ The Health tab of Settings shows the health of the workspace from these reports.
 
 Each change on this page writes a row to the security log, under the category Config:
 
-| Change                                 | Action in the security log                     |
-| -------------------------------------- | ---------------------------------------------- |
-| Display Name                           | Workspace renamed                              |
-| Upload or remove the icon              | One row for each upload, and one for a removal |
-| Let teammates read Sessions            | Read policy change                             |
-| Update the CLI automatically           | CLI updates change                             |
-| Report client health to Switchbak      | Client health change                           |
-| Let GitHub org members join            | Auto-join change                               |
-| Add or remove an approved email domain | Email domain approved, Email domain removed    |
+| Change                                 | Action in the security log                  |
+| -------------------------------------- | ------------------------------------------- |
+| Display Name                           | Workspace renamed                           |
+| Upload or remove the icon              | Icon changed, Icon removed                  |
+| Let teammates read Sessions            | Read policy change                          |
+| Update the CLI automatically           | Read policy change                          |
+| Report client health to Switchbak      | Read policy change                          |
+| Let GitHub org members join            | Auto-join change                            |
+| Add or remove an approved email domain | Email domain approved, Email domain removed |
 
-The Detail column says the new value, such as `Teammates read Sessions: off`. [The security log](../security/security-and-privacy.md#the-security-log) has the other categories and the filters.
+The Detail column names the setting and its new value, such as `Automatic CLI updates: off`. [The security log](../security/security-and-privacy.md#the-security-log) has the other categories and the filters.
 
 ![The Security log tab of Settings: rows with Time, Person, Category, Action and Detail, with Filters and Download CSV](workspace-policies/security-log.png)
