@@ -84,10 +84,10 @@ first and then see the Receipt. The tab shows the latest Receipt, also when you
 open the link of an older one. [Changesets](index.md) explains the rest of the
 page and who can open it.
 
-![The Receipt tab of pull request #7 of acme/api: the Intent, History and Decisions on the left, the Merge risk and the Change composition on the right](receipts/receipt-tab.png)
+![The Receipt tab of pull request #7 of acme/api: the Intent Narrative on the left, the Merge risk and the Change composition on the right](receipts/receipt-tab.png)
 
-The Intent, History and Decisions cards are on the left. The Merge risk and the
-Change composition are on the right. Hover the (i) beside a card's title for a
+The Intent Narrative is on the left. The Merge risk and the Change composition
+are on the right. Hover the (i) beside a card's title for a
 short reminder of what it shows. Each "S1 · T4" opens the turn that a line
 quotes: Session 1, turn 4. Only a person who can read that Session opens it.
 
@@ -96,31 +96,34 @@ The findings of the Audit are on the [Audit](audit.md) tab, not here.
 A Changeset with no Receipt says "This Changeset has no Receipt yet". It gets
 one after the Audit of its Sessions. A pull request with no Session gets none.
 
-### Intent
+### Intent Narrative
 
-What the change is for, quoted from the prompts of its Sessions. "From ada in
-S1 · turn 2" names who asked and where. Until the Audit reads the Sessions, the
+What the change is for, and how the work got there. It has two parts: the Ask
+and the History.
+
+#### Ask
+
+What the change is for, quoted from the prompts of its Sessions. Below it is
+each person who asked, with the turn. Until the Audit reads the Sessions, the
 card says that it hasn't read them for an intent yet.
 
-### History
+#### History
 
-What people asked for after the first ask, in order. Each row has:
+What people asked for after the first ask and what was decided, in the order of
+the Sessions and their turns. Each line has the picture of the person who said
+it, or a robot for the agent, then its kind, its text and its turn. Hover a kind
+to see what it means:
 
-| Column        | What it shows                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| Kind          | Constraint, a limit that someone set. Changed course, a change of plan. Asked later, a new ask. |
-| What was said | The quote.                                                                                      |
-| Author        | The person who said it.                                                                         |
-| Where         | The Session and turn, such as S1 · T4.                                                          |
+| Kind       | What it shows                                                                  |
+| ---------- | ------------------------------------------------------------------------------ |
+| Constraint | A limit that someone set.                                                      |
+| Redirect   | A change of course.                                                            |
+| Follow-up  | A new ask after the first one.                                                 |
+| Decision   | What was picked, by whom, and the option that lost when the Session names one. |
 
-A row can have two kinds when one turn says both. "Show 2 more" opens the rest
-of a long history. The card is gone when nobody asked for more.
-
-### Decisions
-
-The choices made during the work: what was picked, over what, by whom, and
-where. The agent's decisions come first, then people's. The **Over** column
-shows the option that lost, or `—` when the Session names none.
+A line can have two kinds when one turn says both. A change of course that is
+also a decision shows only as the Decision. "Show more" opens the rest of a long
+History. There is no History when nothing came after the Ask.
 
 ### Merge risk and its parts
 
@@ -162,24 +165,26 @@ labelled sessions before you see it. Each section climbs these steps:
 
 | Step         | What you see                                                                              |
 | ------------ | ----------------------------------------------------------------------------------------- |
-| Hidden       | Nothing. Each section in the list below is at this step.                                  |
+| Hidden       | Nothing, except the Verdict, which the app shows with a SHADOW tag.                       |
 | Experimental | The section in the app, with no label. GitHub doesn't show it yet.                        |
 | Fact         | The section in the app and on GitHub, with no label.                                      |
 | Counted      | Its counts too, on your workspace's health, its repositories and areas, and your profile. |
 
-The app already shows the [History](#history), the [Decisions](#decisions),
+The app already shows the [History](#history) with its decisions,
 the findings on the [Audit](audit.md) tab, the scope of each changed path on
 the [Files](files.md) tab, and a blast radius that the Audit raised. The Audit
 can raise the level from what the paths say. It doesn't lower it.
 
+The app also shows the Verdict (pass, review or fail) in the header of the
+Changeset page and in the [Changesets](index.md) list. Its **SHADOW** tag means
+that we haven't measured yet how accurate it is.
+
 These sections are still hidden, and this is where each one shows when it
 passes:
 
-- Verdict: pass, review or fail, in the header of the Changeset page and in a
-  Verdict column of the [Changesets](index.md) list. The comment shows it below
-  "Change Assessment" as PASS, WARN or FAIL. See
+- Verdict on GitHub: the comment shows it below "Change Assessment" as PASS,
+  WARN or FAIL. See
   [How severity sets the result](audit.md#how-severity-sets-the-result).
-- Risk: the merge risk in a Risk column of the Changesets list.
 - Audit Findings: a table in the comment with one row for each category. Each
   row has a verdict and counts the findings by severity. A Critical finding is
   FAIL, and a Major finding is WARN. A Minor finding changes no verdict. A

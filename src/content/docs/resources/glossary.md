@@ -18,7 +18,7 @@ sidebar:
 - **Changeset**: a pull request in a repository that your workspace connected, with or without a Receipt. See [Changesets](../guides/changesets/index.md).
 - **Contributor**: the member role of a new member. A Contributor reads sessions as the read policy allows. See [Who reads a session](../security/security-and-privacy.md#who-reads-a-session).
 - **Critical**: the severity of a finding that fails the Audit. Fix it before the change merges. See [Severities](../guides/changesets/audit.md#severities).
-- **Decisions**: the choices made during the work, each with the option that lost, who picked it, and the turn that states it. See [Decisions](../guides/changesets/receipts.md#decisions).
+- **Decisions**: the choices made during the work, each with the option that lost, who picked it, and the turn that states it. See [History](../guides/changesets/receipts.md#history).
 - **Erase**: a workspace Admin removes one session and each Receipt that quotes it from the warehouse. See [Erase a session](../guides/cli/manage.md#erase-a-session).
 - **False claims**: the claims that a session made and that its own tool results do not back. They are findings of the Verification honesty category. See [Categories](../guides/changesets/audit.md#categories).
 - **Findings**: what the Audit of a session found, each with a severity and a category. See [Audit](../guides/changesets/audit.md).
@@ -39,7 +39,7 @@ sidebar:
 - **Root**: a directory that holds your git checkouts. Setup selects the roots. See [Set up the CLI](../guides/cli/set-up.md#3-pick-your-agents-and-folders).
 - **Scope**: how each changed path compares with what the session asked for: In the ask, Tests, Not in the ask, Missed or Unresolved. See [The diff](../guides/changesets/files.md#the-diff).
 - **Session**: one continuous run of an agent, and the session file that the agent writes as it works. See [What a session file holds](../security/security-and-privacy.md#what-a-session-file-holds).
-- **Shadow**: the tag of a finding from a check that's still on trial. It never changes the result. See [How severity sets the result](../guides/changesets/audit.md#how-severity-sets-the-result).
+- **Shadow**: the tag of a finding from a check that's still on trial. It never changes the result. On the Verdict, it means that we haven't measured yet how accurate the Verdict is. See [How severity sets the result](../guides/changesets/audit.md#how-severity-sets-the-result).
 - **Verdict**: the result of an Audit: pass, review or fail, set by the severity of its findings. See [How severity sets the result](../guides/changesets/audit.md#how-severity-sets-the-result).
 - **Warehouse**: the server that holds the sessions of your organization. See [The warehouse](../security/security-and-privacy.md#the-warehouse).
 - **Workspace**: Personal (you alone) or Team (you and your team). You choose the type at your first login and cannot change it. See [Your workspace](../guides/profile.md#your-workspace).

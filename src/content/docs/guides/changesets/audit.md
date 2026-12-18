@@ -34,7 +34,7 @@ A finding tagged **SHADOW** comes from a check that's still on trial. It shows t
 
 Each Audit covers one Session. A Changeset with several Sessions takes the worst result of their Audits. The number beside the Audit tab counts the Critical and Major findings that change the result.
 
-The Verdict itself stays hidden in the app until it passes its check. See [Sections that come next](receipts.md#sections-that-come-next). In your terminal, `switchbak audit` prints the Verdict of each Session. See [Audits in your terminal](../cli/audits.md).
+The Verdict in the app has a **SHADOW** tag until it passes its check: we haven't measured yet how accurate it is. See [Sections that come next](receipts.md#sections-that-come-next). In your terminal, `switchbak audit` prints the Verdict of each Session. See [Audits in your terminal](../cli/audits.md).
 
 ## Categories
 

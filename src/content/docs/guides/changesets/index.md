@@ -18,15 +18,21 @@ Open **Changesets** in the sidebar of [app.switchbak.dev](https://app.switchbak.
 
 Each row is one pull request. The most recently updated one is first.
 
-| Column    | What it shows                                                                                                   |
-| --------- | --------------------------------------------------------------------------------------------------------------- |
-| Changeset | The title, the repository and the number. The icon shows if it's open, a draft, merged or closed.               |
-| Author    | The people of its Sessions. `+1` means one more person.                                                         |
-| CI        | How many GitHub checks passed, such as `✓ 4/4`. Select it to open the checks on GitHub. `—` means none ran.     |
-| Sessions  | One mark for each agent of its Sessions. Select a mark to open the Session. **Live** means an agent still runs. |
-| Updated   | When the pull request last changed, and "merged" or "closed" under the date.                                    |
+| Column         | What it shows                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Changeset      | The title, with a line of details under it. The icon shows if it's open, a draft, merged or closed.                                                          |
+| Audit Verdict  | The result of the Audit: PASS, REVIEW or FAIL. AUDITING means the Audit isn't done, NO SESSION that no agent Session is linked, NO RECEIPT that none exists. |
+| Change Risk    | The [Merge risk](receipts.md#merge-risk): low, medium or high.                                                                                               |
+| Agent Sessions | One mark for each agent of its Sessions. Select a mark to open the Session. **Live** means an agent still runs.                                              |
 
-The Verdict and Risk columns join them once the Verdict and the Merge risk pass their check. See [Sections that come next](receipts.md#sections-that-come-next).
+The line under the title shows, in this order:
+
+- The repository and the number.
+- The people of its Sessions. `+1` means one more person.
+- When it was opened and last updated, or when it was merged or closed.
+- How many GitHub checks passed, such as `✓ CI 4/4`. Select it to open the checks on GitHub. It's absent when no check ran.
+
+The **SHADOW** tag beside Audit Verdict means that we haven't measured yet how accurate the Verdict is. Read the Verdict as a lead to look into. The tag goes away when the Verdict passes its check. See [Sections that come next](receipts.md#sections-that-come-next).
 
 ### Tabs
 
@@ -49,7 +55,7 @@ When nothing matches, the page says "No Changeset matches". Change the search or
 
 ## The Changeset page
 
-Select a title to open its page. The header shows the title, the repository and number, and the branch it merges into. Select one to open it on GitHub. Under them are the agents, the developers, and when the Audit ran. The GitHub button at the top right opens the pull request.
+Select a title to open its page. The header shows the title, the repository and number, and the branch it merges into. Select one to open it on GitHub. Once there's a Receipt, the Verdict is beside them, with the same SHADOW tag as the list. Under them are the agents, the developers, and when the Audit ran. The GitHub button at the top right opens the pull request.
 
 The page has three tabs:
 
@@ -66,5 +72,5 @@ Each member of your workspace can open each Changeset of its repositories. Sign 
 What you see inside it follows the read policy of your organization. See [Who reads a session](../../security/security-and-privacy.md#who-reads-a-session).
 
 - When you read the Sessions in full, you see everything on this page.
-- When the read policy shows you only metadata, the Receipt tab says so: "The read policy shows you the metadata of this Changeset". You see its Sessions, its paths, the Merge risk and the Change composition. You don't see the Intent, the History or the Decisions. The Audit tab shows each finding's severity, category and file, but not its text.
-- The Sessions column lists only the Sessions you may open. A private Session isn't there unless you read it.
+- When the read policy shows you only metadata, the Receipt tab says so: "The read policy shows you the metadata of this Changeset". You see its Sessions, its paths, the Merge risk and the Change composition. You don't see the Intent Narrative. The Audit tab shows each finding's severity, category and file, but not its text.
+- The Agent Sessions column lists only the Sessions you may open. A private Session isn't there unless you read it.
