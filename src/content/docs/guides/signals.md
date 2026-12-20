@@ -148,7 +148,7 @@ Select a repository to open its Project.
 
 What the agents cost, and in which tokens. The switch at the top of the tab sets every chart to By cost or By tokens.
 
-![The Usage tab: the Totals tiles for cost and tokens, a Not counted line for Grok Build, and the cost per day by model](signals/usage.png)
+![The Usage tab: the Totals tiles for cost and tokens, an Unpriced line for Grok Build, and the cost per day by model](signals/usage.png)
 
 ### Totals
 
@@ -165,7 +165,7 @@ What the agents cost, and in which tokens. The switch at the top of the tab sets
 
 Total cost is what the tokens would cost at the published price of each model. It isn't your bill: a plan or a discount can change what you pay. A model with no published price shows a dash, and the tile says how many tokens have no price.
 
-Some agents record no token use. Grok Build is one. Their Sessions show under the totals as Not counted, with their count of Sessions, and they don't add to any cost or token number.
+Grok Build doesn't write token use to its sessions. Sessions with no token use show under the totals as Unpriced, with their count, and they don't add to any cost or token number.
 
 ### Usage over time
 

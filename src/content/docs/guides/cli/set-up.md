@@ -109,6 +109,17 @@ Switchbak reads the sessions of OpenCode 1.2 and later.
 
 Installed a new agent? Run `switchbak configure` to add it.
 
+### Token counts of Grok Build
+
+Grok Build doesn't write token counts to its sessions. When you watch it, Switchbak adds a small hook to `~/.cursor/hooks.json` that records the counts after each reply. Sessions from before the hook have no counts. [The usage hook of Grok Build](../../security/security-and-privacy.md#the-usage-hook-of-grok-build) lists what it stores.
+
+To turn the hook off, add these lines to `~/.config/switchbak/config.toml`, then run `switchbak configure` and confirm your choices:
+
+```toml
+[cursor]
+usage_hook = false
+```
+
 ## 4. Connect GitHub
 
 Uploads and Audits work without GitHub. To get a Receipt on your pull requests, connect GitHub. If your workspace isn't connected yet, login asks at the end:

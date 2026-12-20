@@ -90,15 +90,15 @@ switchbak uninstall
 brew uninstall switchbak
 ```
 
-Uninstall asks you to confirm, then stops the background services, signs this Mac out, and removes the keychain items, the logs in `~/Library/Logs`, and `~/.config/switchbak`. Add `-keep-config` to keep your settings for a later install, or `-yes` to skip the question.
+Uninstall asks you to confirm, then stops the background services, signs this Mac out, and removes the Grok Build hook, the keychain items, the logs in `~/Library/Logs`, and `~/.config/switchbak`. Add `-keep-config` to keep your settings for a later install, or `-yes` to skip the question.
 
 Uninstall doesn't erase any sessions from the server. If you want them gone, ask a workspace Admin.
 
-To stop the background services but keep everything else, run `switchbak teardown`.
+To stop the background services and remove the Grok Build hook, but keep everything else, run `switchbak teardown`.
 
 ### If you ran `brew uninstall` first
 
-macOS keeps trying to start the removed binary. Stop the background services with these commands, then delete the files listed above yourself:
+macOS keeps trying to start the removed binary. Stop the background services with these commands, then delete the files listed above yourself. If you watched Grok Build, also delete the `switchbak` entry from `~/.cursor/hooks.json`:
 
 ```bash
 launchctl bootout gui/$(id -u)/dev.switchbak.switchbak

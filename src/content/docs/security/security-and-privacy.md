@@ -24,6 +24,7 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - The files under the paths you selected at setup, as bytes. The client reads no file outside them. It parses no transcript; the server decides which files are session files.
 - The git checkouts under the directories you named as roots. For each, the client sends a repository id made from its remote URL, as `<host>/<owner>/<name>`, and each remote URL. A checkout with no remote on a known host gets an id made from its path and a fingerprint of your Mac. The client reads no file of the checkout itself.
 - The absolute paths in the session files that it sends. When a path is inside a git checkout outside your roots, as an agent's clone into a temporary directory, the client sends that checkout as it sends one under the roots, but only when its remote is on a known host.
+- The token counts of Grok Build, through a hook in Cursor. [The usage hook of Grok Build](#the-usage-hook-of-grok-build) names each field.
 - The name of your Mac. Each file is known to the server as `<host name>:<absolute path>`.
 - Your email, once, only when a Switchbak operator enrolled you without GitHub. It identifies you within your organization. The server does not verify it.
 - The release version of the client, on each request.
@@ -37,6 +38,18 @@ A session file is the transcript that an agent writes as it works: your prompts,
 - Keystrokes, the clipboard, the screen, your browser, other applications.
 - The commands that you run in your shell, or the arguments of a `switchbak` command. The client sends no telemetry other than the client health report, the command records and [the agent and the failed calls of MCP](#your-use-of-the-web-app).
 - Traces of its own requests, unless `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` was set in the shell that ran setup. Then each request sends a span to that address.
+
+### The usage hook of Grok Build
+
+Grok Build runs in Cursor, and Cursor does not write token counts to its session files. When you watch Grok Build, the client adds one hook to `~/.cursor/hooks.json`. Cursor runs it after each reply of the agent. The hook adds one line to a file beside the session file, and the client sends that file with the session. A line holds:
+
+- The ids of the conversation and the turn.
+- The model and its settings, for example the context size.
+- The token counts: input, output, cache and reasoning.
+- The cost that Cursor estimates, when Cursor gives one.
+- The version of Cursor, and the time.
+
+Cursor also gives the hook the text of the reply, your folders and your email address. The hook does not store or send them. A session that you keep on your Mac keeps its token counts there too. Your other hooks in the file stay as they are. [Turn off the usage hook](../guides/cli/set-up.md#token-counts-of-grok-build) says how to remove it.
 
 ### The client health report
 
