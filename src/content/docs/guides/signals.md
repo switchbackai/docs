@@ -173,7 +173,9 @@ Cost or tokens over the range, one colour per model. A 24-hour range shows hours
 
 ### Attribution
 
-Where the cost or the tokens went. Switch between Project, Agent and Model. The pie shows the largest shares, and the table under it lists every one.
+Where the cost or the tokens went. Switch between Project, Agent and Model. The pie shows the largest shares, and the table gives the numbers. By cost, the table also shows the tokens of each row.
+
+By cost, a No list price line under the pie names the Projects, agents or models with tokens that have no published price, and how many. The pie leaves those tokens out. Codex is one example: the model that reviews its approvals has no published price.
 
 ### Cost of merged work
 

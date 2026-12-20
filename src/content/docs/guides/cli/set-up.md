@@ -97,13 +97,13 @@ switchbak setup -agents claude_code,codex -root ~/code -yes
 
 ### Supported agents
 
-| Agent       | Where it keeps sessions                 | Id            |
-| ----------- | --------------------------------------- | ------------- |
-| Claude Code | `~/.claude/projects/`                   | `claude_code` |
-| Codex       | `~/.codex/sessions/`                    | `codex`       |
-| Grok Build  | `~/.cursor/projects/`                   | `cursor`      |
-| Gemini CLI  | `~/.gemini/tmp/`, `~/.gemini/sessions/` | `gemini_cli`  |
-| OpenCode    | `~/.local/share/opencode/opencode.db`   | `opencode`    |
+| Agent       | Where it keeps sessions                                      | Id            |
+| ----------- | ------------------------------------------------------------ | ------------- |
+| Claude Code | `~/.claude/projects/`                                        | `claude_code` |
+| Codex       | `~/.codex/sessions/`                                         | `codex`       |
+| Grok Build  | `~/.cursor/projects/`, `~/.grok/agent-host-daemon/projects/` | `cursor`      |
+| Gemini CLI  | `~/.gemini/tmp/`, `~/.gemini/sessions/`                      | `gemini_cli`  |
+| OpenCode    | `~/.local/share/opencode/opencode.db`                        | `opencode`    |
 
 Switchbak reads the sessions of OpenCode 1.2 and later.
 
