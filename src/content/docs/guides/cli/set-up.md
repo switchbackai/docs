@@ -103,7 +103,9 @@ switchbak setup -agents claude_code,codex -root ~/code -yes
 | Codex       | `~/.codex/sessions/`                    | `codex`       |
 | Grok Build  | `~/.cursor/projects/`                   | `cursor`      |
 | Gemini CLI  | `~/.gemini/tmp/`, `~/.gemini/sessions/` | `gemini_cli`  |
-| OpenCode    | `~/.local/share/opencode/storage/`      | `opencode`    |
+| OpenCode    | `~/.local/share/opencode/opencode.db`   | `opencode`    |
+
+Switchbak reads the sessions of OpenCode 1.2 and later.
 
 Installed a new agent? Run `switchbak configure` to add it.
 
@@ -149,9 +151,8 @@ Once your first session arrives, read its Audit. See [Audits in your terminal](a
 
 ## If there's no Receipt
 
-| What you see                                         | What to do                                                                                                                                                                                                                                                 |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No "Change Assessment" comment on the pull request   | The GitHub App can't read the repository. Run `switchbak connect` and select the repository on GitHub.                                                                                                                                                     |
-| "Waiting for an owner to approve"                    | The repository belongs to a GitHub organization, so GitHub sent the install request to an owner. Ask an owner to approve it, then run `switchbak connect` again. Or try a repository on your own account.                                                  |
-| The comment says "No session bound for this change." | Switchbak has no session for this change. Run `switchbak status` and check that your agent is selected and the repository is inside one of your roots. Then make the change again with your agent and push. See [step 3](#3-pick-your-agents-and-folders). |
-| The Receipt doesn't assess the session               | The Audit failed. `switchbak status` shows the reason under the `audit` line. See [When an Audit fails](audits.md#when-an-audit-fails).                                                                                                                    |
+| What you see                                       | What to do                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No "Change Assessment" comment on the pull request | Switchbak has no session for this change, or the GitHub App can't read the repository. Run `switchbak status` and check that your agent is selected and the repository is inside one of your roots. Then make the change again with your agent and push. See [step 3](#3-pick-your-agents-and-folders). If status is fine, run `switchbak connect` and select the repository on GitHub. |
+| "Waiting for an owner to approve"                  | The repository belongs to a GitHub organization, so GitHub sent the install request to an owner. Ask an owner to approve it, then run `switchbak connect` again. Or try a repository on your own account.                                                                                                                                                                               |
+| The Receipt doesn't assess the session             | The Audit failed. `switchbak status` shows the reason under the `audit` line. See [When an Audit fails](audits.md#when-an-audit-fails).                                                                                                                                                                                                                                                 |

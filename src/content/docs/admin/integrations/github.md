@@ -60,7 +60,7 @@ Open Settings, then Integrations, then GitHub. [Workspace policies](../workspace
 
 An admin sees the buttons:
 
-- Manage repositories opens the settings of the App on GitHub. Select a repository there, and press Refresh on the GitHub page to see it. The Receipt comment appears on the next push to a pull request in that repository
+- Manage repositories opens the settings of the App on GitHub. Select a repository there, and press Refresh on the GitHub page to see it. The Receipt comment appears on the next push to a pull request in that repository that has a session
 - Disconnect uninstalls the App from the organization on GitHub, after you confirm. Receipts stop on its repositories. Sessions still upload. The row stays, as DISCONNECTED
 - Reconnect, on a DISCONNECTED row, installs the App again. For an App that an owner suspended, it opens GitHub, where an owner unsuspends it
 

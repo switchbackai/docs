@@ -13,16 +13,18 @@ What you can read depends on your workspace's read policy. [Who reads a session]
 
 ## The Sessions list
 
-![The Sessions list of a team: the search box, Filters, the date range and the table of Sessions, with Live, Details only and Private badges and a Restricted row](sessions/list.png)
+![The Sessions list of a team: the search box, Filters, the date range, the Mine and All tabs, and the table of Sessions, with Live, Details only and Private badges and a Restricted row](sessions/list.png)
 
 ### Mine and All
 
-The menu at the top right picks whose Sessions you see:
+The tabs above the table pick whose Sessions you see:
 
 - **Mine**: your own Sessions. The list opens here.
 - **All**: each Session of your workspace that the read policy lets you see. This view adds an Author column.
 
-A Personal workspace has just you in it, so it shows no menu.
+Your search, date range and filters stay when you change tab. Only the Author filter clears, as it is only on All.
+
+A Personal workspace has just you in it, so it shows no tabs.
 
 ### Search, filters and date range
 
@@ -36,7 +38,7 @@ Your search, filters and range stay in the page's address, so you can reload it 
 
 ### The table
 
-Each row shows the Session's title, its kind, its repository and branch, the agent, when it started, how long it ran, what it cost, and its Changeset. Hover the agent to see the models. Press Time, Duration or Cost to sort by it, and press it again to reverse the order.
+Each row shows the Session's title, its kind, its repository and branch, the agent, when it started, and its Changeset. Hover the agent to see the models. Press Time to reverse the order.
 
 The Changeset column links to the pull request on GitHub, and its shield button opens the Receipt. A Session with no pull request says No edits, the branch it's on, or the branch name with "no PR".
 
@@ -54,20 +56,35 @@ Select a row to open the Session.
 
 ## The Session page
 
-The header names the kind of work and the repository, such as "Bug fix in acme/api". Under it are the Session's title and one line with the agent, when it started, how long it ran, the models, the cost, the repository and branch, and the Changeset that its Receipt is on. **Your Session** in that line means it's yours.
+The header names the Session. Under the name are the person, the agent, the start of the Session id and when the Session ran. Select the id to copy all of it.
 
 The page has two tabs, Highlights and Transcript. It opens on Highlights.
 
 ### Highlights
 
-![The Highlights tab of a Session: the Summary, the Conversation history with an Audit decision and a finding, and the Metadata card with the Session shape](sessions/highlights.png)
+![The Highlights tab of a Session: the Summary with its totals, the Metadata, and the Activity timeline with its turns, moments, work and subagents](sessions/highlights.png)
 
 The Highlights tab gives you the short story of the Session:
 
-- **Summary**: what the agent did, in three stages: Understand, Change and Verify. A badge gives the outcome: COMPLETED, ENDED, NOT VERIFIED, or ABANDONED. When no check ran after the last edit, Verify shows "No check after the last edit". Select a stage to jump to its turn in the transcript.
-- **Conversation history**: each prompt and the agent's reply, without the tool calls. On your own Sessions, the Audit adds its lines under the reply of their turn, such as Intent, Decision or Risk. A red box counts the findings of a turn, such as a False claim. Select "turn 3" in the box to open that turn on the Transcript tab.
-- **Metadata**: the agent, the counts of prompts, tool calls and edits, when it started, the repository, the Changeset, the files it changed, and the Session id, which you can copy.
-- **Session shape**: one bar per turn, as wide as the time the turn took, with a mark for each tool call and each edit under it. You see at a glance where the agent spent its time.
+- **Summary**: the main change, what else changed, and how the agent checked the work. A warning sign means that no check passed after the last edit, or that the Session stopped early. The summary comes a few minutes after the work stops. Under the text are the duration, the turns, the tool calls and the tokens. Point at a label to see the share of the subagents.
+- **Metadata**: the kind of work, the model, the cost, the repository, the branch, the Changeset and the number of files changed. Select the number to open the Files tab of the Changeset.
+- **Activity**: what happened, as a Timeline or a Work graph. Select any part to see its details, then select **Open in Transcript** to read that turn.
+
+#### Timeline
+
+Each numbered column is a turn. The rows show:
+
+- **Moments**: decisions, redirects, failed checks, compactions and the last check. Select **Moments** to list them all. Decisions and redirects show on your own Sessions only.
+- **Investigation**, **Implementation** and **Validation**: when the agent read, edited and ran checks. Each line in a bar is a tool call. A red line is a call that failed.
+- **Subagents**: one row for each subagent. Select **Subagents** to fold them.
+
+A break of more than 15 minutes is drawn shorter. The times under the Timeline stay true.
+
+#### Work graph
+
+![The Work graph of a Session: the ask, the steps of the work in order, the subagents and the Changeset](sessions/work-graph.png)
+
+The Work graph shows the steps of the work in order, from your ask to the Changeset. Above a step is the redirect or the decision that came before it. Below a step are the subagents it started. A dashed line joins two steps that edit the same file. In a long Session, small steps join the step beside them.
 
 ### Transcript
 

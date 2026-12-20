@@ -73,20 +73,20 @@ Select a row to open the finding beside the table.
 The panel shows:
 
 - **What happened** and **Impact**, in the words of the check.
-- The facts:
+- **Details**. Hover a dotted value to see what it means:
 
-  | Fact       | What it says                                                                                             |
-  | ---------- | -------------------------------------------------------------------------------------------------------- |
-  | Category   | The category, with its question.                                                                         |
-  | Check      | The check that found it.                                                                                 |
-  | Type       | What kind of problem it is, such as Untested work, False claim or Unrequested change.                    |
-  | Evidence   | Proven: tool results support it. Cited: a person's words support it. No record: no Session asked for it. |
-  | Confidence | How sure the Audit is, as a percentage. A rule shows "Rule".                                             |
-  | Author     | The person of the Session.                                                                               |
-  | Agent      | The agent of the Session.                                                                                |
-  | Commit     | The commit of the change.                                                                                |
+  | Detail         | What it says                                                                                             |
+  | -------------- | -------------------------------------------------------------------------------------------------------- |
+  | Evidence       | Proven: tool results support it. Cited: a person's words support it. No record: no Session asked for it. |
+  | Check category | The category of the check.                                                                               |
+  | Check          | The check that found it.                                                                                 |
+  | Finding type   | What kind of problem it is, such as Untested work, False claim or Unrequested change.                    |
+  | Location       | The Session and the turn.                                                                                |
+  | Author         | The person of the Session, when the Changeset has more than one.                                         |
+  | Agent          | The agent of the Session, when the Changeset has more than one.                                          |
+  | Commit         | The commit of the change. Hover it to see its subject.                                                   |
 
-- **Attribution**: the turns of the Session around the finding, with **Open in Transcript**. You see them only when you can read that Session.
+- **Record**: the turn of the Session that the finding rests on, with **See in Transcript**, and the code, with **See in Files**. You see the turn only when you can read that Session.
 - **Related findings**: other findings on the same lines.
 
 The buttons at the top copy a link to the finding and move to the previous or next finding. The link opens the same finding for anyone in your workspace. If a later Audit doesn't report that finding, the page says so.

@@ -23,9 +23,9 @@ Some of the Audit's output stays hidden until it passes our checks. See [Section
 
 ## Receipt on a GitHub PR
 
-On each push to a pull request in a connected repository, the Switchbak App
-writes a Receipt in one comment, which it edits on each push. The comment looks
-like this:
+When a pull request in a connected repository has at least one session, the
+Switchbak App writes a Receipt in one comment, which it edits on each push. A
+pull request with no session gets no comment. The comment looks like this:
 
 ![The Switchbak comment on a pull request: Change Assessment with the Intent, a quote of the session with its turn, the Change Risk table with Merge risk, Blast radius and Rollback cost, the Open in Switchbak button, and the head commit with the count of sessions and the Recompute link](receipts/comment.png)
 
@@ -103,8 +103,10 @@ and the History.
 
 #### Ask
 
-What the change is for, quoted from the prompts of its Sessions. Below it is
-each person who asked, with the turn. Until the Audit reads the Sessions, the
+What the change is for, quoted from the prompts of its Sessions. It shows as a
+message from the first person who asked, with the turn after the text. When
+another person asked for the same thing, their turn follows. Hover it to see
+their name. Until the Audit reads the Sessions, the
 card says that it hasn't read them for an intent yet.
 
 #### History
@@ -124,6 +126,8 @@ text and its turn. Hover a kind to see what it means:
 A line can have two kinds when one turn says both. A change of course that is
 also a decision shows only as the Decision. "Show more" opens the rest of a long
 History. There is no History when nothing came after the Ask.
+
+A web address in the Ask or the History is a link, and it opens in a new tab.
 
 ### Merge risk and its parts
 
