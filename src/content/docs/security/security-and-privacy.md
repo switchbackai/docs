@@ -48,8 +48,9 @@ Grok Build runs in Cursor, and Cursor does not write token counts to its session
 - The token counts: input, output, cache and reasoning.
 - The cost that Cursor estimates, when Cursor gives one.
 - The version of Cursor, and the time.
+- The path of the project folder, when the chat has one folder open. Switchbak uses it to find the repository of the session.
 
-Cursor also gives the hook the text of the reply, your folders and your email address. The hook does not store or send them. A session that you keep on your Mac keeps its token counts there too. Your other hooks in the file stay as they are. [Turn off the usage hook](../guides/cli/set-up.md#token-counts-of-grok-build) says how to remove it.
+Cursor also gives the hook the text of the reply and your email address. The hook does not store or send them. A session that you keep on your Mac keeps its token counts there too. Your other hooks in the file stay as they are. [Turn off the usage hook](../guides/cli/set-up.md#token-counts-of-grok-build) says how to remove it.
 
 ### The client health report
 
