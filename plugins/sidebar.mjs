@@ -15,6 +15,7 @@ export const groups = [
       { slug: 'guides/sessions' },
       { label: 'CLI', collapsed: true, items: [{ autogenerate: { directory: 'guides/cli' } }] },
       { slug: 'guides/mcp' },
+      { slug: 'guides/agent-instructions' },
       { slug: 'guides/profile' },
     ],
   },
