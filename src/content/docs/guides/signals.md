@@ -127,7 +127,7 @@ What switchbak found in the merged PRs that an agent Session worked on. These ar
 | Source     | What it finds                                                                                                                                                                                                                                 |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rules      | Events in the Session's record: a force push, a new dependency, or an edit to agent instructions, hooks or CI config. Minor ones are an edit after the agent read web content, and an edit in a folder whose AGENTS.md the agent didn't read. |
-| Collisions | Another agent Session, outside the PR, edited the same files.                                                                                                                                                                                 |
+| Collisions | Another agent Session, outside the PR, edited the same files at the same time.                                                                                                                                                                |
 
 Findings per PR is the average over the PRs that merged in that period, for the severities that the chart shows. A finding that repeats in one PR counts once.
 
@@ -140,7 +140,7 @@ The Auditor's own findings aren't counted here yet, so the Audit tab of a PR can
 Two tables, for the PRs merged in the range:
 
 - Repositories: each repository's merged PRs, the share of them that an agent worked on, and how many of those are High risk. When Audits run, it also shows the PRs that failed the Audit.
-- Most-changed areas: the folders that the merged PRs changed most, two levels deep. Collisions counts the PRs where an agent Session outside the PR edited the same files. When Audits run, it also shows false claims.
+- Most-changed areas: the folders that the merged PRs changed most, two levels deep. Collisions counts the PRs where an agent Session outside the PR edited the same files at the same time. When Audits run, it also shows false claims.
 
 Select a repository to open its Project.
 

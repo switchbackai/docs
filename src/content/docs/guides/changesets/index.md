@@ -32,7 +32,7 @@ The line under the title shows, in this order:
 - When it was opened and last updated, or when it was merged or closed.
 - How many GitHub checks passed, such as `✓ CI 4/4`. Select it to open the checks on GitHub. It's absent when no check ran.
 
-The **SHADOW** tag beside Audit Verdict means that we haven't measured yet how accurate the Verdict is. Read the Verdict as a lead to look into. The tag goes away when the Verdict passes its check. See [Sections that come next](receipts.md#sections-that-come-next).
+On the page of a Changeset, the **SHADOW** tag beside the Verdict means that we haven't measured yet how accurate the Verdict is. Read the Verdict as a lead to look into. The tag goes away when the Verdict passes its check. See [Sections that come next](receipts.md#sections-that-come-next).
 
 ### Tabs
 
@@ -55,7 +55,7 @@ When nothing matches, the page says "No Changeset matches". Change the search or
 
 ## The Changeset page
 
-Select a title to open its page. The header shows the title, the repository and number, and the branch it merges into. Select one to open it on GitHub. Once there's a Receipt, the Verdict is beside them, with the same SHADOW tag as the list. Under them are the agents, the developers, and when the Audit ran. The GitHub button at the top right opens the pull request.
+Select a title to open its page. The header shows the title, the repository and number, and the branch it merges into. Select one to open it on GitHub. The developers of its Sessions are beside them. Once there's a Receipt, the Verdict follows, with its SHADOW tag. The agents are in Work items on the Receipt tab. The GitHub button at the top right opens the pull request.
 
 The page has three tabs:
 

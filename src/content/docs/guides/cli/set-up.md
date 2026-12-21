@@ -49,6 +49,7 @@ Login saves your credentials in your macOS login keychain, then runs setup.
 Setup runs on its own after login and asks you nothing. It picks two lists:
 
 - **Agents**: each [supported agent](#supported-agents) that's installed on your Mac, with all of its projects. Sessions from agents you don't pick never leave your Mac.
+- **Tools**: setup adds the Switchbak MCP server to each agent it picks, so the agent can read the Receipts behind your code. See [Switchbak tools for your agents](#switchbak-tools-for-your-agents).
 - **Roots**: the folders that hold your git checkouts. Setup picks whichever of these exist: `~/src`, `~/code`, `~/work`, `~/Developer`, `~/Documents/GitHub` and `~/projects`. A repository outside these directories is minted only when a session names a clone of it. Otherwise its pull requests get no Receipt.
 
 Setup prints what it picked:
@@ -69,7 +70,7 @@ Switchbak masks the secrets it finds in your sessions before they leave your Mac
 switchbak configure
 ```
 
-Configure shows a checklist of agents, then a checklist of folders. Each list starts from your current choices. Rows show how many session files each agent has, and how many checkouts each folder holds.
+Configure shows a checklist of agents, then a checklist of folders. The row "Give these agents the Switchbak tools", below the agents, turns the MCP server on or off for all of them. Each list starts from your current choices. Rows show how many session files each agent has, and how many checkouts each folder holds.
 
 | Key     | What it does                                    |
 | ------- | ----------------------------------------------- |
@@ -119,6 +120,18 @@ To turn the hook off, add these lines to `~/.config/switchbak/config.toml`, then
 [cursor]
 usage_hook = false
 ```
+
+### Switchbak tools for your agents
+
+Setup adds `switchbak mcp` to the MCP servers of each agent you pick: Claude Code, Codex, Grok Build and OpenCode. Your agent can then read the Receipts behind your code while it works. [MCP](../mcp.md) describes the tools.
+
+- If you already added the server yourself, under any name, setup leaves your entry as it is and adds no second one.
+- Running setup again changes nothing.
+- When you clear an agent in configure, setup removes the entry it added to that agent.
+- `switchbak teardown` and `switchbak uninstall` remove only the entries that setup added.
+- `switchbak status` shows, for each agent, whether its config has the server.
+
+To turn it off, clear the row "Give these agents the Switchbak tools" in `switchbak configure`. Setup then removes the entries it added, and adds no new ones.
 
 ## 4. Connect GitHub
 

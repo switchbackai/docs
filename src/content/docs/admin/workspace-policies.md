@@ -21,14 +21,14 @@ Only an Admin and an Auditor see Workspace settings. An Auditor sees only the Se
 | ---------------------- | --------------- | ---------------------- |
 | The name and the icon  | Org             | Workspace              |
 | Who reads sessions     | Org             | Workspace policy       |
-| Automatic CLI updates  | Org             | CLI updates            |
-| Client health reports  | Org             | Client health reports  |
+| Automatic CLI updates  | Org             | Workspace policy       |
+| Client health reports  | Org             | Workspace policy       |
 | Auto-join              | Invites         | Auto-join              |
 | Approved email domains | Invites         | Approved email domains |
 
-A Personal workspace has no Workspace policy card, and no Members or Invites tab. It has one member, you.
+A Personal workspace has no Members or Invites tab. It has one member, you. Its Workspace policy card has no switch for who reads sessions.
 
-![The Org tab of Settings: the Workspace card with Display Name, Workspace URL and the icon, then the Workspace policy, CLI updates and Client health reports cards](workspace-policies/org.png)
+![The Org tab of Settings: the Workspace card with Display Name, Workspace URL and the icon, then the Workspace policy card with the switches for who reads sessions, CLI updates and client health reports](workspace-policies/org.png)
 
 ## Name and icon
 
@@ -66,7 +66,7 @@ The Invites tab of a Team workspace holds Auto-join and Approved email domains. 
 
 ## Turn automatic CLI updates off
 
-Each Mac updates the CLI by itself. The CLI updates card of the Org tab has the switch "Update the CLI automatically". It's on by default.
+Each Mac updates the CLI by itself. The Workspace policy card of the Org tab has the switch "Update the CLI automatically". It's on by default.
 
 - On: each Mac looks for a new version every 12 hours and installs it with Homebrew
 - Off: no Mac updates itself. Each person runs `switchbak update`, or you install the new version with your own tools, for example MDM
@@ -75,7 +75,7 @@ The [Members tab](invite-teammates.md#see-your-members) shows the client version
 
 ## Turn client health reports off
 
-Each Mac tells Switchbak when it can't upload, and which Switchbak commands a person runs. The Client health reports card of the Org tab has the switch "Report client health and commands to Switchbak". It's on by default.
+Each Mac tells Switchbak when it can't upload, and which Switchbak commands a person runs. The Workspace policy card of the Org tab has the switch "Report client health and commands to Switchbak". It's on by default.
 
 - On: each Mac reports if its services run, the time of its last upload and an error code. It also reports the name of each `switchbak` command, how it ended and how long it took. A report holds no argument, path or session data. [The client health report](../security/security-and-privacy.md#the-client-health-report) and [the command records](../security/security-and-privacy.md#the-command-records) name each field
 - Off: Switchbak deletes the reports and the command records of the workspace and keeps no new one. Each Mac stops within one hour

@@ -1,6 +1,6 @@
 ---
 title: Audit
-description: Read the findings of a Changeset, see how Critical, Major and Minor set the result, and mark what you've reviewed.
+description: Read the findings of a Changeset, and see how Critical, Major and Minor set the result.
 sidebar:
   order: 3
 ---
@@ -86,18 +86,14 @@ The panel shows:
   | Agent          | The agent of the Session, when the Changeset has more than one.                                          |
   | Commit         | The commit of the change. Hover it to see its subject.                                                   |
 
-- **Record**: the turn of the Session that the finding rests on, with **See in Transcript**, and the code, with **See in Files**. You see the turn only when you can read that Session.
+- **Record**: the turn of the Session that the finding rests on, with **See in Transcript**, and the code, with **See in Files**. A finding with no turn, such as a check that no test ran, shows **Open Transcript**, which opens the Session at its start. You see the turn only when you can read that Session.
 - **Related findings**: other findings on the same lines.
 
 The buttons at the top copy a link to the finding and move to the previous or next finding. The link opens the same finding for anyone in your workspace. If a later Audit doesn't report that finding, the page says so.
 
-### Mark a finding reviewed
-
-Press **Mark reviewed** when you've dealt with a finding. The panel then shows "✓ Reviewed", and **Undo** removes the mark. Info results take no mark, because they need no action. Your marks are your own. After a new push, a finding keeps its mark while the Audit still reports it.
-
 ### Collisions
 
-A finding whose Session is "Collision" comes from no Session of the Changeset. Someone changed the same lines in a Session that the Changeset isn't attributed to. On the [Files](files.md) tab, those lines are marked.
+A finding whose Session is "Collision" comes from no Session of the Changeset. Someone changed a file of the Changeset in a Session that the Changeset isn't attributed to, within 30 minutes of an edit by a Session of the Changeset. On the [Files](files.md) tab, the lines that both changed are marked.
 
 ## A clean Audit
 

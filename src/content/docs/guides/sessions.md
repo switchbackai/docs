@@ -20,7 +20,7 @@ What you can read depends on your workspace's read policy. [Who reads a session]
 The tabs above the table pick whose Sessions you see:
 
 - **Mine**: your own Sessions. The list opens here.
-- **All**: each Session of your workspace that the read policy lets you see. This view adds an Author column.
+- **All**: each Session of your workspace that the read policy lets you see. This view adds the author's photo to each row.
 
 Your search, date range and filters stay when you change tab. Only the Author filter clears, as it is only on All.
 
@@ -32,17 +32,17 @@ A Personal workspace has just you in it, so it shows no tabs.
 - **Filters**: narrow the list by State, Kind, Repository and Agent. On All, you can also filter by Author. State is Attributed, when a Receipt on a pull request pins the Session, or Work in progress. Each filter you set shows as a pill under the search box. Press the × on a pill to clear it, or choose **Clear all** in the Filters menu.
 - **Date range**: the last 24 hours, 7 days, 30 days, 90 days or 12 months. The list opens on the last 30 days. Choose **Custom range…** for your own dates, in UTC.
 
-Press the kind under a title, such as Bug fix, to show only Sessions of that kind. Selecting a skill under Top skills on the [Signals](signals.md) page opens this list with a Skill pill.
+Press a kind in the Type column, such as Bug fix, to show only Sessions of that kind. Selecting a skill under Top skills on the [Signals](signals.md) page opens this list with a Skill pill.
 
 Your search, filters and range stay in the page's address, so you can reload it or send the link to a teammate.
 
 ### The table
 
-Each row shows the Session's title, its kind, its repository and branch, the agent, when it started, and its Changeset. Hover the agent to see the models. Press Time to reverse the order.
+Each row shows the Session's title and, under it, its repository, branch and models, the agent's mark and, on All, the author's photo. Hover the mark or the photo to see the name. The Type column shows the kind of work, then come when it started and its Changeset. Press Started to reverse the order.
 
 The Changeset column links to the pull request on GitHub, and its shield button opens the Receipt. A Session with no pull request says No edits, the branch it's on, or the branch name with "no PR".
 
-Badges under the title tell you more:
+Badges at the end of the line under the title tell you more:
 
 | Badge        | What it means                                                                      |
 | ------------ | ---------------------------------------------------------------------------------- |

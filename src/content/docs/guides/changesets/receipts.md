@@ -84,10 +84,12 @@ first and then see the Receipt. The tab shows the latest Receipt, also when you
 open the link of an older one. [Changesets](index.md) explains the rest of the
 page and who can open it.
 
-![The Receipt tab of pull request #7 of acme/api: the Intent Narrative on the left, the Merge risk and the Change composition on the right](receipts/receipt-tab.png)
+![The Receipt tab of pull request #7 of acme/api: the Intent Narrative on the left, the Merge risk, the Change composition and the Work items on the right](receipts/receipt-tab.png)
 
-The Intent Narrative is on the left. The Merge risk and the Change composition
-are on the right. Hover the (i) beside a card's title for a
+The Intent Narrative is on the left. The Merge risk, the Change composition and
+the Work items are on the right. Work items lists each Session of the pull
+request: its label (S1), its developer and its agent. Select a label to open
+the Session. Hover the (i) beside a card's title for a
 short reminder of what it shows. Each "S1 · T4" opens the turn that a line
 quotes: Session 1, turn 4. Only a person who can read that Session opens it.
 
