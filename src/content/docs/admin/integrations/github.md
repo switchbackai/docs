@@ -44,9 +44,9 @@ A member of a GitHub organization who is not an owner sees "Waiting for an owner
 
 ## Connect from the web app
 
-An admin can also connect GitHub on [app.switchbak.dev](https://app.switchbak.dev) without the CLI. Open Signals. Under Set up your workspace, the Connect GitHub step names what the App can do on GitHub and lists your accounts. Press Install next to one, as in the steps above. You can also open it from the GitHub page of Settings, with Connect.
+An admin can also connect GitHub on [app.switchbak.dev](https://app.switchbak.dev) without the CLI. Click Get started, below your name in the sidebar, then Connect GitHub. The step lists your accounts and names what the App can do on GitHub. Press Install next to one, as in the steps above. You can also open it from the GitHub page of Settings, with Connect.
 
-![The Connect GitHub step on Signals: the permissions of the App, the organizations with Install, and the Organization on GitHub field](github/step.png)
+![The Connect GitHub step of the Get started popup: the organizations with Install, the Organization on GitHub field, and the permissions of the App](github/step.png)
 
 ## The GitHub page
 

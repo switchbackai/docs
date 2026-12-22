@@ -58,7 +58,7 @@ Each row shows the severity, the category and its check, and the finding. Under 
 
 - **Search findings…** matches the text of the findings.
 - The filter button narrows the table by Severity, Session, Category, Check, Evidence or File.
-- The display button groups the rows by File or Check category, and sorts them by Severity, File or Session. Press **Apply** to use your choice, or **Reset** to go back to the most severe first.
+- The display button groups the rows by File, Check category or Cause, and sorts them by Severity, File or Session. Cause shows only when two or more findings have one cause. Press **Apply** to use your choice, or **Reset** to go back to the most severe first.
 
 When nothing matches, the table says "No finding matches". Select **Clear the search and the filters** to see every finding again.
 
@@ -87,7 +87,7 @@ The panel shows:
   | Commit         | The commit of the change. Hover it to see its subject.                                                   |
 
 - **Record**: the turn of the Session that the finding rests on, with **See in Transcript**, and the code, with **See in Files**. A finding with no turn, such as a check that no test ran, shows **Open Transcript**, which opens the Session at its start. You see the turn only when you can read that Session.
-- **Related findings**: other findings on the same lines.
+- **Related findings**: other findings on the same lines, and under **Same cause**, the other findings that one cause gives, with a sentence that names the cause.
 
 The buttons at the top copy a link to the finding and move to the previous or next finding. The link opens the same finding for anyone in your workspace. If a later Audit doesn't report that finding, the page says so.
 

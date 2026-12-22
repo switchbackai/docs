@@ -24,8 +24,9 @@ Some of the Audit's output stays hidden until it passes our checks. See [Section
 ## Receipt on a GitHub PR
 
 When a pull request in a connected repository has at least one session, the
-Switchbak App writes a Receipt in one comment, which it edits on each push. A
-pull request with no session gets no comment. The comment looks like this:
+Switchbak App writes a Receipt in one comment, which it edits on each push. The
+comment appears when the Audit of the session is done. A pull request with no
+session gets no comment. The comment looks like this:
 
 ![The Switchbak comment on a pull request: Change Assessment with the Intent, a quote of the session with its turn, the Change Risk table with Merge risk, Blast radius and Rollback cost, the Open in Switchbak button, and the head commit with the count of sessions and the Recompute link](receipts/comment.png)
 
