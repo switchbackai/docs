@@ -90,8 +90,10 @@ The bars show each kind's share of Sessions. Hover a bar to see its cost too. Th
 
 When your workspace has Audits, this card is called Audit and kinds of work and starts with two Audit tiles:
 
-- Failed the Audit: the share of merged agent PRs whose Receipt failed the Audit. A fail means the Audit found that the change doesn't do what the agent said it does. The bar under the tile splits the PRs into pass, review and fail. With fewer than 10 judged PRs, the tile shows a count, such as 2 of 7 PRs, in place of a percentage.
-- False claims per Receipt: the average count of false claims on each Receipt. A false claim is when the agent said that a check passed, and the Audit found that it didn't.
+- Failed the Audit: the share of merged agent PRs that fail the Audit. A fail means the change doesn't do what the agent said it does. With fewer than 10 judged PRs, the tile shows a count, such as 2 of 7 PRs, in place of a percentage.
+- False claims per Receipt: the average count of false claims on each Receipt. A false claim is when the agent said that a check passed, and it didn't.
+
+The Audit is sometimes wrong, and it sometimes misses a problem. Both tiles correct for that, so a tile can differ from a count of the PRs that show a fail. Under the number is its 95% interval, the range that holds the true value 95 times in 100. Fewer PRs give a wider interval.
 
 [Audit](./changesets/audit.md) explains how the Audit judges a change.
 
@@ -139,8 +141,8 @@ The Auditor's own findings aren't counted here yet, so the Audit tab of a PR can
 
 Two tables, for the PRs merged in the range:
 
-- Repositories: each repository's merged PRs, the share of them that an agent worked on, and how many of those are High risk. When Audits run, it also shows the PRs that failed the Audit.
-- Most-changed areas: the folders that the merged PRs changed most, two levels deep. Collisions counts the PRs where an agent Session outside the PR edited the same files at the same time. When Audits run, it also shows false claims.
+- Repositories: each repository's merged PRs, the share of them that an agent worked on, and how many of those are High risk.
+- Most-changed areas: the folders that the merged PRs changed most, two levels deep. Collisions counts the PRs where an agent Session outside the PR edited the same files at the same time.
 
 Select a repository to open its Project.
 

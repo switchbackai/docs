@@ -53,11 +53,11 @@ change touches something that a revert doesn't undo, for example a migration.
 
 The blast radius has these levels:
 
-| Level  | What the change touches                                         |
-| ------ | --------------------------------------------------------------- |
-| High   | Migrations, auth, billing and payments, or secrets              |
-| Medium | Infrastructure, CI configuration, or agent instructions         |
-| Low    | Anything else, including tests and docs in one of those folders |
+| Level  | What the change touches                                                          |
+| ------ | -------------------------------------------------------------------------------- |
+| High   | Migrations, database schemas, sign-in and auth, billing and payments, or secrets |
+| Medium | Infrastructure, CI configuration, or agent instructions                          |
+| Low    | Anything else, including tests and docs in one of those folders                  |
 
 Agent instructions are files such as `AGENTS.md` and `CLAUDE.md`. The size of
 the change doesn't set the level. When GitHub cuts the list of changed files,
