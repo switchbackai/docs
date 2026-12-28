@@ -239,10 +239,11 @@ The Audit Service keeps no copy of a session. It reads the session in memory, an
 
 ### Features that use Claude
 
-Two features send part of a session to Anthropic, which runs the Claude models. Both are off by default. A Switchbak operator turns each one on for a workspace:
+Three features send part of a session to Anthropic, which runs the Claude models. All are off by default. A Switchbak operator turns each one on for a workspace:
 
 - **Work type**: labels each session, for example as a bug fix or a feature. It sends the start of your first three prompts, the paths of the edited files, the branch names and the commit subjects.
 - **Session summaries**: writes one or two sentences that help you find a session again. It sends excerpts of your prompts and of the agent's replies, with the session title, the repository, the directory, the edited files, and the tools and skills that the agent used.
+- **Audit quality review**: checks how accurate the Audits of your sessions are. Switchbak asks your workspace first, and turns it on only after a written yes. Each week, a Switchbak employee copies up to 60 of your session transcripts, and any that you marked "Not right", to their computer. It sends excerpts of them, with what the Audit said, for a Claude model to check. The employee deletes the copy after the check, and Switchbak keeps only counts. You can stop it at any time.
 
 The warehouse masks secrets in this text before it sends it, with the rules in [Secrets](#secrets). Anthropic keeps the text under its default API terms, and an erase does not reach the copy at Anthropic.
 
