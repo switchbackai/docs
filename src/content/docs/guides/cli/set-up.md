@@ -11,7 +11,7 @@ This page walks through each setup step in detail. If you just want to get going
 
 You'll need:
 
-- A Mac with Apple silicon (M1 or later). The CLI doesn't run on Intel Macs, Windows or Linux.
+- A Mac with Apple silicon (M1 or later) and macOS 13 or later. The CLI doesn't run on Intel Macs, Windows or Linux.
 - [Homebrew](https://brew.sh)
 - A GitHub or Google account to sign in with
 - At least one [supported agent](#supported-agents)

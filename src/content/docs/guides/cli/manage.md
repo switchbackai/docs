@@ -24,7 +24,7 @@ Your coding agent can read the Receipts behind your code while it works. [MCP](.
 
 ## Update
 
-Switchbak updates itself. Every 12 hours, the background service asks the server for a new version. If there's one for your Mac, it checks that Switchbak signed it, installs it with Homebrew, and restarts on it. New versions roll out in stages, so your teammates may get one before you do.
+Switchbak updates itself. Every 12 hours, the background service asks the server for a new version. If there's one for your Mac, it checks that the download is the one the server named and that Switchbak signed it, installs it with Homebrew, and restarts on it. New versions roll out in stages, so your teammates may get one before you do.
 
 To see the last check and what to do if an update failed, run `switchbak status` and read the `updates` line.
 
@@ -34,7 +34,7 @@ To update now:
 switchbak update
 ```
 
-This works even when you're logged out.
+You need to be logged in, because the server tells your Mac which version to trust.
 
 Your Mac doesn't update itself while you're logged out, if an Admin [turned automatic updates off](../../admin/workspace-policies.md#turn-automatic-cli-updates-off), or if you pinned Switchbak in Homebrew.
 

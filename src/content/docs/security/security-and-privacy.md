@@ -90,6 +90,7 @@ The setting of the [client health report](../admin/workspace-policies.md#turn-cl
 The client updates itself. An update installs only the Switchbak client, as the Homebrew formula `switchbackai/tap/switchbak`, from the public repository `switchbackai/homebrew-tap` on GitHub. Homebrew runs the installation as your user, without `sudo`.
 
 - The server names the version to install. An automatic update installs no other version, and does not go back to an older one.
+- Before Homebrew reads the formula, the client compares it with the checksum that the Switchbak server gives for the release. If the two are different, it runs nothing from the tap and reports the failure.
 - Before it installs, the client checks that the program has a valid Apple Developer ID signature of Switchbak (team `59W86W46NM`). If the check fails, it installs nothing and reports the failure.
 - Homebrew also compares the download with the checksum in the formula.
 - An admin can [turn automatic updates off](../admin/workspace-policies.md#turn-automatic-cli-updates-off) for the organization. A Mac that is logged out does not update itself.
@@ -104,20 +105,25 @@ The client and the warehouse mask:
 - Google Cloud API keys.
 - Private key blocks.
 - JSON Web Tokens and bearer tokens.
-- GitHub tokens.
+- HTTP Basic credentials, as in `Authorization: Basic …`.
+- GitHub and GitLab tokens.
+- npm tokens and live Stripe keys.
 - Anthropic and OpenAI API keys.
 - Slack tokens and Slack webhook URLs.
+- The user name and password in a URL, as in `https://user:password@host` or `postgres://user:password@host/db`. In a URL with a user name and no password, they mask only a long name that holds a letter and a digit, because it can be a token.
 - `NAME=value` assignments whose upper-case name contains `SECRET`, `TOKEN`, `PASSWORD`, `PASSWD`, `API_KEY`, `APIKEY`, `PRIVATE_KEY` or `CREDENTIAL`.
+- The value of a key or a variable whose name ends in one of those words, in upper or lower case. Examples are `"password": "…"` in JSON, `password: …` in YAML, `db_password=…`, `apiKey = "…"` and the header `x-api-key: …`. A value has eight characters or more. A value without quotes must also hold a letter and a digit, because source code has the same form.
 
 They do not mask:
 
 - Email addresses.
 - Names of people.
+- A quoted value that holds a space.
 - Free text that matches none of the kinds above, for example a password that you type into a prompt as a word.
 
 Masking does not find every secret, so keep secrets out of your sessions.
 
-To turn off one kind of masking on your Mac, name it in `~/.config/switchbak/unmask.conf`. The names are `aws_access_key`, `aws_secret_key`, `gcp_api_key`, `private_key`, `jwt`, `bearer`, `github_token`, `anthropic_key`, `openai_key`, `slack_token`, `slack_webhook` and `env_secret`. `switchbak status` prints an `unmasked` line with the names that you turned off.
+To turn off one kind of masking on your Mac, name it in `~/.config/switchbak/unmask.conf`. The names are `aws_access_key`, `aws_secret_key`, `gcp_api_key`, `private_key`, `jwt`, `bearer`, `github_token`, `anthropic_key`, `openai_key`, `slack_token`, `slack_webhook`, `gitlab_token`, `npm_token`, `stripe_key`, `url_userinfo`, `basic_auth` and `env_secret`. The name `env_secret` is for each secret that the name beside it shows. `switchbak status` prints an `unmasked` line with the names that you turned off.
 
 ### Receipts that an agent reads
 

@@ -15,7 +15,7 @@ Switchbak is in beta. During the beta, these terms apply:
 
 ## Which computers does the client run on?
 
-A Mac with Apple silicon (M1 or later). The client does not run on a Mac with an Intel processor, on Windows or on Linux. [Set up the CLI](../guides/cli/set-up.md#before-you-start) names what else you need.
+A Mac with Apple silicon (M1 or later) and macOS 13 or later. The client does not run on a Mac with an Intel processor, on Windows or on Linux. [Set up the CLI](../guides/cli/set-up.md#before-you-start) names what else you need.
 
 ## Do I need to update the client?
 

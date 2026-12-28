@@ -6,7 +6,7 @@ agent: |
 
   Run each command yourself. No command reads stdin. I approve the sign-in code and the GitHub App myself. Never ask me for a password, a token or an invite link. Skip a step that is already done.
 
-  1. Check that this Mac has Apple silicon and Homebrew. If it does not, stop and tell me.
+  1. Check that this Mac has Apple silicon, macOS 13 or later, and Homebrew. If it does not, stop and tell me.
   2. Install the client: `brew install switchbackai/tap/switchbak`.
   3. Sign in: run `switchbak login --device`. It prints a code and a link. Give both to me, and wait while I approve the code in my browser. The first time, I create a Personal or a Team workspace there.
   4. Find the directories on this Mac that hold my git checkouts, for example ~/code or ~/src. Find the coding agents that I use, from these ids: claude_code, codex, cursor, gemini_cli, opencode. Show me the directories. Then run `switchbak setup -agents <ids> -root <dir> -yes`, with the ids comma-separated and one `-root` for each directory.
@@ -23,7 +23,7 @@ next:
 
 Get up and running in a couple of minutes. You'll need:
 
-- A Mac with Apple silicon
+- A Mac with Apple silicon and macOS 13 or later
 - [Homebrew](https://brew.sh)
 - A GitHub or Google account to sign in with
 - A [supported agent](../guides/cli/set-up.md#supported-agents), like Claude Code

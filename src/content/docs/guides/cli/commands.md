@@ -46,7 +46,7 @@ Login also accepts `-agents`, `-root` and `-yes`, and passes them to setup.
 | `switchbak list -json`   | The same as JSON.                                                                   |
 | `switchbak next`         | Shows your next setup step, who does it, and the command to run.                    |
 | `switchbak next -json`   | The same as JSON. `step` is `done` when setup is complete.                          |
-| `switchbak update`       | Checks the signature of the newest release, and installs it with Homebrew.          |
+| `switchbak update`       | Checks the newest release with the server, and installs it with Homebrew.           |
 | `switchbak version`      | Prints the installed release.                                                       |
 
 ## Audits
