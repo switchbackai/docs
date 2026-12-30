@@ -105,11 +105,11 @@ What the agent work produced.
 
 ### Outcomes
 
-| Tile         | What it counts                                                                                                               |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Commits      | The commits that an agent created with git in the range. Hover it for the count of repositories.                             |
-| PRs merged   | The pull requests merged in the range that an agent Session worked on. Hover it for how many of them have a Receipt.         |
-| Lines merged | The lines added and removed by those PRs, as GitHub counts the diff. Hover it for the net change and the lines added per PR. |
+| Tile         | What it counts                                                                                                             |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Commits      | The commits that an agent created with git in the range. Hover it for the count of repositories.                           |
+| PRs merged   | The pull requests merged in the range that an agent Session worked on. Hover it for how many of them have a Receipt.       |
+| Lines merged | The lines added and removed by those PRs, as the diff counts them. Hover it for the net change and the lines added per PR. |
 
 Every agent counts here, because the line counts come from GitHub, not from the agent.
 

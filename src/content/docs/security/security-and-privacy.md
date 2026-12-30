@@ -10,7 +10,7 @@ sidebar:
 Switchbak sends the session files of your AI coding agents to your organization's warehouse. This notice names what the client reads, what it sends, what it masks, where each copy is held, and what erase removes. It describes what the software does. The privacy policy and the terms are separate documents.
 
 1. [On your Mac](#1-on-your-mac): what the client reads, masks and keeps.
-2. [Where a session goes](#2-where-a-session-goes): the warehouse, who reads a session, the Audit Service, Claude, GitHub and the backups.
+2. [Where a session goes](#2-where-a-session-goes): the warehouse, who reads a session, the Audit Service, Claude, GitHub, GitLab and the backups.
 3. [Erase](#3-erase): how to keep a session off the server, who erases, what erase removes, and what stays.
 
 ## 1. On your Mac
@@ -251,6 +251,31 @@ The warehouse masks secrets in this text before it sends it, with the rules in [
 
 After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request with a session, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Let teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
 
+The warehouse keeps a copy of what it read of each pull request, with the diff, for each version of it. It masks the secrets in that copy before it stores it, with the kinds listed in [Secrets](#secrets). Copies from before this masking started aren't masked. Masking doesn't find every secret, so revoke a secret that reaches a pull request. When an admin erases a session, the copy stays.
+
+### The GitLab connection
+
+When Switchbak [connects your GitLab group](../admin/integrations/gitlab.md), it reads the projects of the group and its subgroups where your service account is a Developer. It leaves out archived projects, and projects that another group shares with yours.
+
+For each project, Switchbak reads its path, its default branch, and whether it's private. For each merge request, it reads:
+
+- The title, the description, the author, the state, the branches and the labels.
+- The commits, with the name and email of their authors, and the diff of the changed files.
+- The approvals, and the CI statuses of the newest commit. GitLab records approvals among the notes, so Switchbak reads the notes to find them, and doesn't keep what people wrote there.
+
+Switchbak doesn't clone your repositories, and it reads no issues. It writes one note on each merge request that has a session: the Receipt. Everyone who can see the merge request can see the Receipt. The Intent quote shows only on a private project: the note leaves it out when the project is internal or public, when GitLab doesn't say, and when "Let teammates read Sessions" is off.
+
+The warehouse keeps a copy of what it read of each merge request, with the diff, for each version of it. It masks the secrets in that copy before it stores it, with the kinds listed in [Secrets](#secrets). Copies from before this masking started aren't masked. Masking doesn't find every secret, so revoke a secret that reaches a merge request. When an admin erases a session, the copy stays.
+
+#### Your GitLab tokens
+
+- **The service account token** is stored encrypted, with AES-256-GCM. The key is held outside the database, so a copy of the database or a backup can't open the token. The app shows only the day the token ends.
+- **The one-time Maintainer token** isn't stored. Switchbak uses it once, to add a webhook to each project. The webhook tells Switchbak when a merge request changes.
+
+Both tokens need GitLab's `api` scope. That scope allows more than Switchbak does: with the service account token, Switchbak writes only its own notes.
+
+When we disconnect your group, Switchbak deletes the stored token. The encrypted token stays in the backups until they expire. Revoke the token on GitLab to end it at once.
+
 ### Backups
 
 A dump of the warehouse database is taken each night and kept for 30 days. An erased session stays in the backups until they expire.
@@ -274,7 +299,7 @@ These stay:
 - The record that an upload happened: which file, which byte range, when. The bytes are gone.
 - The id of your installation, the time of its first and last upload, and the client version of the last. Switchbak counts installations with them.
 - Your user and your organization. A removal by an admin, or a revoke by the operator of your organization, signs you out and keeps the record of you.
-- The backups until they expire, and the Receipts already posted on GitHub. The link of such a Receipt to `app.switchbak.dev` stops opening.
+- The backups until they expire, and the Receipts already posted on GitHub or GitLab. The link of such a Receipt to `app.switchbak.dev` stops opening.
 - The copy that TypeSafe keeps of what the Audit Service sent it. See [The Audit Service](#the-audit-service).
 - The copy that Anthropic keeps, if your workspace uses a feature that sends it text. See [Features that use Claude](#features-that-use-claude).
 - The security log row of the erase.

@@ -27,7 +27,7 @@ The type of your workspace decides what you can connect:
 
 GitHub sends your browser back to Switchbak, and the step says "GitHub is connected". Connect then prints `✓ GitHub connected`.
 
-![The Integrations tab of Settings: GitHub under Source code, connected to one organization, and GitLab, Bitbucket Cloud, Jira Cloud and Linear marked Coming soon](github/integrations.png)
+![The Integrations tab of Settings: GitHub under Source code, connected to one organization, GitLab, not connected, and Bitbucket Cloud, Jira Cloud and Linear marked Coming soon](github/integrations.png)
 
 When your organization is already connected, connect prints the connected accounts and opens the same page. To add another organization to a Team workspace, press Connect on the GitHub page, then Install next to it.
 

@@ -41,7 +41,7 @@ Each file shows its path, then these tags:
 
 - How many findings name the file.
 
-A renamed file says what it was renamed from. GitHub sends no diff for a very large file. Open it on GitHub instead.
+A renamed file says what it was renamed from. GitHub sends no diff for a large file. Open it on GitHub instead.
 
 ## Findings on their lines
 
