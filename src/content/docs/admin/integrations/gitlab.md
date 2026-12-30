@@ -14,19 +14,21 @@ An admin of the workspace connects the group in the web app. Self-managed GitLab
 
 Connecting a group takes two GitLab tokens. Each one needs the `api` scope:
 
-| Token           | Whose it is                                                    | What Switchbak does with it                                                        |
-| --------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Service account | A service account of the group, with the Developer role        | Stores it encrypted. Reads merge requests and writes the Receipt with it           |
-| One-time        | A person with the Maintainer role on each project of the group | Adds a webhook to each project with it, and doesn't store it. Revoke it afterwards |
+| Token                 | Whose it is                                                    | What Switchbak does with it                                                             |
+| --------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Service account token | A service account of the group, with the Developer role        | Stores it encrypted. Reads merge requests and writes the Receipt with it                |
+| Personal access token | A person with the Maintainer role on each project of the group | Adds a webhook to each project with it once, and doesn't store it. Revoke it afterwards |
 
 [The GitLab connection](../../security/security-and-privacy.md#the-gitlab-connection) says what Switchbak reads, what it keeps and how it stores the token.
 
 ## Connect a group
 
 1. Open Settings, then Integrations, then GitLab, and select Connect
-2. Enter the path of your group, as `acme/platform`, and paste both tokens
+2. Enter your group. Its path is in the URL of the group page: for `gitlab.com/my-group/my-subgroup`, enter `my-group/my-subgroup`. Then paste both tokens
 3. Select Connect. Switchbak checks both tokens before it connects the group. If something is wrong, it says what: the scope, the role, the group, or that another workspace has the group
-4. Revoke the one-time token in GitLab
+4. Revoke the personal access token in GitLab
+
+You can also start from the terminal with `switchbak connect`, or from the Connect GitHub or GitLab step of Get started, below your name in the sidebar. A workspace that uses only GitLab completes its setup without the GitHub App.
 
 If a project gets no webhook, the group stays connected and the page says so. Switchbak checks that project once an hour until you [add the webhooks again](#add-webhooks).
 
@@ -52,14 +54,20 @@ Open Settings, then Integrations, then GitLab. [Workspace policies](../workspace
 | TOKEN EXPIRED | The token ended. Merge requests get no Receipts until an admin replaces it                                          |
 | DISCONNECTED  | The connection is off. Merge requests get no Receipts. [Write to us](../../resources/support.md)                    |
 
-`switchbak status` doesn't read GitLab yet. If your workspace has no GitHub connection, it says `Receipts on pull requests are off`, also when your group is connected. Go by the GitLab page.
+`switchbak status` lists your groups too:
+
+```text
+gitlab    connected: acme/platform
+```
+
+If the token ended, the line says `token expired` and names the group.
 
 ## Add webhooks
 
 A webhook tells Switchbak about a merge request at once. Add them again after you add a project to the group, or when a webhook failed:
 
 1. In the row of the group, select Manage, then Add webhooks
-2. Paste a one-time token of a person with the Maintainer role on each project
+2. Paste a personal access token of a person with the Maintainer role on each project
 3. Revoke the token in GitLab
 
 ## Replace a token

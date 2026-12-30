@@ -13,7 +13,7 @@ sidebar:
 | `switchbak login --device`         | Signs you in with a code you approve on another device. Use it over SSH or from a coding agent. |
 | `switchbak login -no-browser`      | Prints the approval page instead of opening it.                                                 |
 | `switchbak login -no-setup`        | Saves your credentials and skips setup.                                                         |
-| `switchbak login -no-connect`      | Doesn't offer to connect GitHub at the end.                                                     |
+| `switchbak login -no-connect`      | Doesn't offer to connect GitHub or GitLab at the end.                                           |
 | `switchbak logout`                 | Signs this Mac out and removes the keychain items. Keeps your settings.                         |
 | `switchbak invite`                 | Prints an invite link to your workspace. Admins only.                                           |
 | `switchbak invite -days N -uses N` | The same, with the link expiring after `N` days or `N` uses.                                    |

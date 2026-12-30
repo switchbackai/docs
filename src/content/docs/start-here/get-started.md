@@ -1,6 +1,6 @@
 ---
 title: Get started
-description: Install the CLI, log in, connect GitHub, and get a Receipt on your next pull request.
+description: Install the CLI, log in, connect GitHub or GitLab, and get a Receipt on your next pull request.
 agent: |
   Set up Switchbak on this Mac with me. Switchbak keeps a Receipt of each change that a coding agent makes.
 
@@ -74,15 +74,15 @@ account   github octo
 workspace octo (Personal)
 ```
 
-## 4. Connect GitHub
+## 4. Connect GitHub or GitLab
 
-Login asks `Connect GitHub now?` at the end. Press Return. You can also connect later from **Settings** > **Integrations** in the [web app](https://app.switchbak.dev), or from the terminal:
+Login asks `Connect GitHub or GitLab now?` at the end. Press Return. You can also connect later from **Settings** > **Integrations** in the [web app](https://app.switchbak.dev), or from the terminal:
 
 ```bash
 switchbak connect
 ```
 
-Choose your GitHub organization for a Team workspace, or your own account for a Personal one. The page then says "GitHub is connected". If you're a member of a Team workspace, your admin does this step. See [Connect GitHub](../admin/integrations/github.md).
+Choose your GitHub organization for a Team workspace, or your own account for a Personal one. The page then says "GitHub is connected". If you're a member of a Team workspace, your admin does this step. See [Connect GitHub](../admin/integrations/github.md) or [Connect GitLab](../admin/integrations/gitlab.md).
 
 Login then shows a live list of your sessions. Press `q` to leave it. Your uploads keep running.
 

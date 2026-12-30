@@ -1,6 +1,6 @@
 ---
 title: Set up the CLI
-description: Install the switchbak CLI, log in, pick the agents and folders it watches, connect GitHub, and check that everything's working.
+description: Install the switchbak CLI, log in, pick the agents and folders it watches, connect GitHub or GitLab, and check that everything's working.
 sidebar:
   order: 1
 ---
@@ -133,17 +133,17 @@ Setup adds `switchbak mcp` to the MCP servers of each agent you pick: Claude Cod
 
 To turn it off, clear the row "Give these agents the Switchbak tools" in `switchbak configure`. Setup then removes the entries it added, and adds no new ones.
 
-## 4. Connect GitHub
+## 4. Connect GitHub or GitLab
 
-Uploads and Audits work without GitHub. To get a Receipt on your pull requests, connect GitHub. If your workspace isn't connected yet, login asks at the end:
+Uploads and Audits work without a connection. To get a Receipt on your pull requests or merge requests, connect GitHub or GitLab. If your workspace isn't connected yet, login asks at the end:
 
 ```text
-Connect GitHub now? [Y/n]
+Connect GitHub or GitLab now? [Y/n]
 ```
 
-Press Return, or run `switchbak connect` any time later. A Personal workspace connects your own GitHub account, and a Team workspace connects a GitHub organization. Only an admin connects a Team workspace. If you're a member, ask your admin. [Connect GitHub](../../admin/integrations/github.md) has the full steps.
+Press Return, or run `switchbak connect` any time later. A Personal workspace connects your own GitHub account, and a Team workspace connects a GitHub organization. Only an admin connects a Team workspace. If you're a member, ask your admin. [Connect GitHub](../../admin/integrations/github.md) and [Connect GitLab](../../admin/integrations/gitlab.md) have the full steps.
 
-A coding agent can run `switchbak connect -print-url` instead. It prints the page to open and waits until you've installed the GitHub App there.
+A coding agent can run `switchbak connect -print-url` instead. It prints the page to open and waits until you've installed the GitHub App or connected a GitLab group there.
 
 ## 5. Check that it works
 
@@ -163,7 +163,7 @@ ready     installed ✓  authenticated ✓  connected ✓
 
 Before your first session, the line ends with `connected, waiting for first session — run an agent`. That's expected. Run Claude Code or another supported agent, then run `switchbak status` again. If a step fails, the next line tells you the command that fixes it, like ``run `switchbak login` to sign in``.
 
-Below that, status shows where you're sending sessions, what it watches, how much the server holds, your newest Audit, and which GitHub accounts are connected. If GitHub isn't connected yet, you'll see:
+Below that, status shows where you're sending sessions, what it watches, how much the server holds, your newest Audit, and which GitHub accounts and GitLab groups are connected. If nothing is connected yet, you'll see:
 
 ```text
 github    Receipts on pull requests are off
