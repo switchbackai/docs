@@ -255,7 +255,7 @@ The warehouse keeps a copy of what it read of each pull request, with the diff, 
 
 ### The GitLab connection
 
-When Switchbak [connects your GitLab group](../admin/integrations/gitlab.md), it reads the projects of the group and its subgroups where your service account is a Developer. It leaves out archived projects, and projects that another group shares with yours.
+When an admin [connects your GitLab group](../admin/integrations/gitlab.md), Switchbak reads the projects of the group and its subgroups where your service account is a Developer. It leaves out archived projects, and projects that another group shares with yours.
 
 For each project, Switchbak reads its path, its default branch, and whether it's private. For each merge request, it reads:
 
@@ -270,11 +270,11 @@ The warehouse keeps a copy of what it read of each merge request, with the diff,
 #### Your GitLab tokens
 
 - **The service account token** is stored encrypted, with AES-256-GCM. The key is held outside the database, so a copy of the database or a backup can't open the token. The app shows only the day the token ends.
-- **The one-time Maintainer token** isn't stored. Switchbak uses it once, to add a webhook to each project. The webhook tells Switchbak when a merge request changes.
+- **The one-time Maintainer token** isn't stored. Switchbak uses it once, to add a webhook to each project, and an admin pastes a new one to add webhooks again. The webhook tells Switchbak when a merge request changes.
 
 Both tokens need GitLab's `api` scope. That scope allows more than Switchbak does: with the service account token, Switchbak writes only its own notes.
 
-When we disconnect your group, Switchbak deletes the stored token. The encrypted token stays in the backups until they expire. Revoke the token on GitLab to end it at once.
+When an admin disconnects your group, Switchbak deletes the stored token. The encrypted token stays in the backups until they expire. Revoke the token on GitLab to end it at once.
 
 ### Backups
 
