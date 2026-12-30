@@ -43,14 +43,14 @@ Open Settings, then Integrations, then GitLab. [Workspace policies](../workspace
 - Token ends: the day that the service account's token stops working
 - Status: see the next table
 
-![The GitLab page of Settings: four groups, one CONNECTED, one TOKEN ENDS SOON, one SUSPENDED and one TOKEN EXPIRED, each with its projects and the day its token ends](gitlab/gitlab.png)
+![The GitLab page of Settings: four groups, one CONNECTED, one REPLACE TOKEN, one DISCONNECTED and one TOKEN EXPIRED, each with its projects and the day its token ends](gitlab/gitlab.png)
 
-| Status          | What it means                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------ |
-| CONNECTED       | Merge requests get Receipts                                                                      |
-| TOKEN ENDS SOON | Merge requests get Receipts, and the token ends in the next 14 days                              |
-| TOKEN EXPIRED   | The token ended. Merge requests get no Receipts until an admin replaces it                       |
-| SUSPENDED       | The connection is off. Merge requests get no Receipts. [Write to us](../../resources/support.md) |
+| Status        | What it means                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| CONNECTED     | Merge requests get Receipts                                                                                         |
+| REPLACE TOKEN | Merge requests get Receipts, and the token ends in the next 14 days. [Replace it](#replace-a-token) before that day |
+| TOKEN EXPIRED | The token ended. Merge requests get no Receipts until an admin replaces it                                          |
+| DISCONNECTED  | The connection is off. Merge requests get no Receipts. [Write to us](../../resources/support.md)                    |
 
 `switchbak status` doesn't read GitLab yet. If your workspace has no GitHub connection, it says `Receipts on pull requests are off`, also when your group is connected. Go by the GitLab page.
 
@@ -73,7 +73,7 @@ Your Receipts continue on the same notes. With a token of another user, each ope
 
 ## Disconnect a group
 
-1. In the row of the group, select Manage, then Disconnect
+1. In the row of the group, select Manage, then Disconnect. For a group that is DISCONNECTED already, select Remove
 2. In GitLab, delete the webhooks named `Switchbak` in your projects and revoke the token of the service account
 
 Switchbak deletes the stored token. The Receipts already on your merge requests stay.

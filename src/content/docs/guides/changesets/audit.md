@@ -110,3 +110,10 @@ When the Audit finds nothing, the tab says **No findings** and shows what the Au
 When each measure is full, the tab says "All 7 categories passed. The Audit read all of the work of this Changeset." When one isn't, it says **No findings, partial coverage**, and names what the Audit didn't read, such as "1 commit has no Session." A clean result only covers the work the Audit read.
 
 A note under the measures can say that findings of experimental checks aren't shown. They don't change the result.
+
+## Before there's a result
+
+Until an Audit finishes, the tab doesn't list findings:
+
+- **Audit pending**: the Changeset has Sessions, and their Audit isn't finished. The findings show here when it is.
+- **Nothing to audit**: the Changeset has no Session. An Audit reads Sessions, so there's nothing for it to read.
