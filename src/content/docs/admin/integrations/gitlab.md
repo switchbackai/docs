@@ -14,10 +14,10 @@ An admin of the workspace connects the group in the web app. Self-managed GitLab
 
 Connecting a group takes two GitLab tokens. Each one needs the `api` scope:
 
-| Token                 | Whose it is                                                    | What Switchbak does with it                                                             |
-| --------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Service account token | A service account of the group, with the Developer role        | Stores it encrypted. Reads merge requests and writes the Receipt with it                |
-| Personal access token | A person with the Maintainer role on each project of the group | Adds a webhook to each project with it once, and doesn't store it. Revoke it afterwards |
+| Token                 | Whose it is                                             | What Switchbak does with it                                                             |
+| --------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Service account token | A service account of the group, with the Developer role | Stores it encrypted. Reads merge requests and writes the Receipt with it                |
+| Personal access token | A person with the Owner role on the group               | Adds a webhook to each project with it once, and doesn't store it. Revoke it afterwards |
 
 [The GitLab connection](../../security/security-and-privacy.md#the-gitlab-connection) says what Switchbak reads, what it keeps and how it stores the token.
 
@@ -25,7 +25,7 @@ Connecting a group takes two GitLab tokens. Each one needs the `api` scope:
 
 1. Open Settings, then Integrations, then GitLab, and select Connect
 2. Enter your group. Its path is in the URL of the group page: for `gitlab.com/my-group/my-subgroup`, enter `my-group/my-subgroup`. Then paste both tokens
-3. Select Connect. Switchbak checks both tokens before it connects the group. If something is wrong, it says what: the scope, the role, the group, or that another workspace has the group
+3. Select Connect. Switchbak checks both tokens before it connects the group. The Owner role shows that the group is yours to connect; a role inherited from a parent group counts. If something is wrong, it says what: the scope, the role, the group, or that another workspace has the group
 4. Revoke the personal access token in GitLab
 
 You can also start from the terminal with `switchbak connect`, or from the Connect GitHub or GitLab step of Get started, below your name in the sidebar. A workspace that uses only GitLab completes its setup without the GitHub App.

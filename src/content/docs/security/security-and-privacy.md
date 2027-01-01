@@ -272,7 +272,7 @@ The warehouse keeps a copy of what it read of each merge request, with the diff,
 #### Your GitLab tokens
 
 - **The service account token** is stored encrypted, with AES-256-GCM. The key is held outside the database, so a copy of the database or a backup can't open the token. The app shows only the day the token ends.
-- **The one-time Maintainer token** isn't stored. Switchbak uses it once, to add a webhook to each project, and an admin pastes a new one to add webhooks again. The webhook tells Switchbak when a merge request changes.
+- **The one-time personal access token** isn't stored. Switchbak uses it once, to check that its owner can connect the group and to add a webhook to each project, and an admin pastes a new one to add webhooks again. The webhook tells Switchbak when a merge request changes.
 
 Both tokens need GitLab's `api` scope. That scope allows more than Switchbak does: with the service account token, Switchbak writes only its own notes.
 

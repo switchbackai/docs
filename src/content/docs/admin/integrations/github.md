@@ -40,7 +40,18 @@ The wrong type of account connects nothing:
 
 The install stays on GitHub, and Switchbak offers it again to the workspace that can take it.
 
-A member of a GitHub organization who is not an owner sees "Waiting for an owner to approve". GitHub sent the install to an owner. Ask an owner to approve it, and then run `switchbak connect` again.
+## If a GitHub owner must approve
+
+When you aren't an owner of the GitHub organization, GitHub sends your install to its owners, and the step says "Waiting for an owner to approve". Approving it on GitHub installs the App, but doesn't connect it to your workspace. The same owner does that in Switchbak, because GitHub doesn't show them which workspace asked:
+
+1. [Invite the owner](../invite-teammates.md#invite-a-member) to your workspace, and [change their role](../invite-teammates.md#see-your-members) to Admin
+2. Ask the owner to approve the install on GitHub
+3. Within 7 days, the owner signs in to [app.switchbak.dev](https://app.switchbak.dev) with the GitHub account that approved it, opens your workspace, and goes to the Connect GitHub step
+4. The step says "GitHub installed switchbak on" your organization. The owner presses Accept
+
+If the 7 days pass, the owner uninstalls the App from the organization on GitHub, and installs it again from [its GitHub page](https://github.com/apps/switchbak-ai). That starts a new 7 days.
+
+When your workspace connected this GitHub organization before, the approval connects it again, and nobody has to accept.
 
 ## Connect from the web app
 
