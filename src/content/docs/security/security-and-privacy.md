@@ -225,7 +225,7 @@ Each row has the time, the person and their role, the category, the action and a
 | Sharing      | Share, Unshare, Marked private, Unmarked private, Erase                                                                                                                                                           |
 | Members      | Role change, Member removed, Invite link made, Invite link revoked, Joined by invite link                                                                                                                         |
 | Config       | Read policy change, CLI updates change, Client health change, Workspace renamed, Address changed, Auto-join change, Email domain approved, Email domain removed, and each upload or removal of the workspace icon |
-| Integrations | GitHub connected, GitHub disconnected, GitHub installation moved here, GitHub account mismatch kept                                                                                                               |
+| Integrations | GitHub connected, GitHub disconnected, GitHub installation moved here, GitHub account mismatch kept, and each change of a GitLab group, a Jira site or the read of GitHub issues                                  |
 
 A row of Joined by invite link names the member, the link and its uses, such as `grace · Link 6f1c2a90 · 2 / 50 uses`.
 
@@ -249,7 +249,9 @@ The warehouse masks secrets in this text before it sends it, with the rules in [
 
 ### The GitHub App
 
-After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents, and reads no issues or members. For each pull request with a session, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Let teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
+After `switchbak connect`, the Switchbak App reads the pull requests of the repositories your organization chose: their commits, changed files, reviews, head and base. It holds read access to repository contents, and uses it for two reads. It reads the files that one commit of a pull request changed, so the Files tab on `app.switchbak.dev` shows the diff of that commit. And it reads the list of file names at the head of a pull request, and keeps only the paths of `AGENTS.md` files, so the Receipt can say when an agent edited a folder without reading its `AGENTS.md`. It doesn't read those files' contents. It writes no repository contents. When a person signs in with GitHub, it can read whether that person is a member of your GitHub organization. For each pull request with a session, it writes one comment: the Receipt, which quotes the sessions behind the change, with citations. Everyone who can see the pull request can see the Receipt. The Intent quote shows only on a private repository: the comment leaves it out when the repository is public, when GitHub does not say if the repository is private, and when "Let teammates read Sessions" is off. If you make a private repository public, the Receipts already on its pull requests keep their Intent quote. The comment links to the Receipt on `app.switchbak.dev`. Only a signed-in member of your organization can open that page, on a public repository too.
+
+The App reads no issue before your GitHub account grants it the `issues: read` permission. An owner of the account grants it on GitHub: in the install, when the App asks for it there, or later, when GitHub asks the owner to approve a new permission. Until then, your Receipts work in the same way. With the permission, Switchbak can read the issues of the repositories you chose. It can't change an issue, and it doesn't ask for your organization's list of issue types.
 
 The warehouse keeps a copy of what it read of each pull request, with the diff, for each version of it. It masks the secrets in that copy before it stores it, with the kinds listed in [Secrets](#secrets). Copies from before this masking started aren't masked. Masking doesn't find every secret, so revoke a secret that reaches a pull request. When an admin erases a session, the copy stays.
 
@@ -275,6 +277,18 @@ The warehouse keeps a copy of what it read of each merge request, with the diff,
 Both tokens need GitLab's `api` scope. That scope allows more than Switchbak does: with the service account token, Switchbak writes only its own notes.
 
 When an admin disconnects your group, Switchbak deletes the stored token. The encrypted token stays in the backups until they expire. Revoke the token on GitLab to end it at once.
+
+### The Jira connection
+
+When an admin [connects your Jira Cloud site](../admin/integrations/jira-cloud.md), Switchbak reads the projects and issues that this admin can see in Jira, except the projects and issue types that you leave out. To learn the type of an issue, it reads an issue of a left-out type once, and keeps none of its text. It changes no issue.
+
+For each issue, the warehouse keeps the key, the type, the status, the summary, the first paragraph of the description, the project, the parent, the sprint, the links to other issues, the security level, and the changes of status and key. It masks the secrets in that copy before it stores it, with the kinds listed in [Secrets](#secrets). Masking doesn't find every secret, so revoke a secret that reaches an issue.
+
+It doesn't keep the assignee, the reporter, the comments or any Jira account. A mention of a person in the description becomes `@someone`. A name that a person typed in a summary or a description stays.
+
+Members of your workspace see the issues in the app. For an issue with a Jira security level, the app shows only its key, its status and a link. The warehouse keeps the same copy of it as of any other issue. The Receipt on a pull request names the key of the issue and links to Jira, with no text of the issue. Everyone who can see the pull request can see that key.
+
+Switchbak stores the access that Atlassian gives it encrypted, with a key held outside the database. When an admin disconnects the site, Switchbak deletes the stored access and keeps the stored issues. An admin erases those with [a purge](../admin/integrations/jira-cloud.md#purge-stored-issues). Both stay in the backups until they expire.
 
 ### Backups
 

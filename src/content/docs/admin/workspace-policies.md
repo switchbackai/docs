@@ -96,7 +96,7 @@ Each change on this page writes a row to the security log, under the category Co
 | Let GitHub org members join                    | Auto-join change                            |
 | Add or remove an approved email domain         | Email domain approved, Email domain removed |
 
-A change of a [GitLab group](integrations/gitlab.md) writes a row under the category Integrations.
+A change of a [GitLab group](integrations/gitlab.md) or a [Jira site](integrations/jira-cloud.md) writes a row under the category Integrations.
 
 The Detail column names the setting and its new value, such as `Automatic CLI updates: off`. [The security log](../security/security-and-privacy.md#the-security-log) has the other categories and the filters.
 

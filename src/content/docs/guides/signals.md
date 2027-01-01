@@ -194,6 +194,22 @@ Hover a slice for the split inside it.
 
 This card uses a different cost from Total cost. It uses the cost that the agent itself recorded for each whole Session, so it shows only Sessions whose agent records one: Claude Code, and some OpenCode Sessions. A Session counts when its PR merges in the range, or, when it has no merged PR, when it starts in the range. When one Session fed several merged PRs, its cost splits evenly between them. That's why the two numbers can differ.
 
+### Work by issue
+
+What the agent work on your Jira issues cost. It shows when your workspace has [a Jira site](../admin/integrations/jira-cloud.md). Switch between Sprint, Epic and Project.
+
+| Column           | What it shows                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------- |
+| Agent cost       | The cost that the agent recorded for the Sessions. It leaves out a Session with no cost. |
+| Share            | The part of the cost in the table.                                                       |
+| Sessions         | The Sessions of the range that work on the issues.                                       |
+| PRs merged       | The PRs for the issues that merged in the range.                                         |
+| By agents        | The share of those PRs that an agent worked on.                                          |
+| To merge         | The median time from the first Session of an issue to its last merge.                    |
+| Done, no Session | The issues that are done and that no Session names.                                      |
+
+When one Session works on several issues, its cost splits evenly between them. The last rows hold the work on issues with no sprint or epic, and the work on no issue.
+
 ### Top Sessions
 
 The Sessions that cost the most, or used the most tokens, in the range. Each row shows the messages, tokens and cost of one Session. Select a row to open the Session, if you can read it.
