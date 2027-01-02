@@ -35,7 +35,7 @@ The Members tab of Settings lists each member of the organization:
 
 ![The Members tab of Settings: each member with a role, the version of their client, and Remove](invite-teammates/members.png)
 
-To change a role, choose Contributor, Admin or Auditor next to a member. The organization keeps at least one admin.
+To change a role, choose Contributor, Admin or Auditor next to a member. The organization keeps at least one admin. When an admin gets another role, the invite links that they made stop working.
 
 - Contributor: records sessions and reads the work of the workspace, as the read policy allows
 - Admin: also manages members, invites, integrations and policies, marks sessions private, erases sessions and reads a hidden session with a reason
@@ -48,4 +48,8 @@ To change a role, choose Contributor, Admin or Auditor next to a member. The org
 1. On the Members tab, press Remove next to the member
 2. Press Remove again to confirm
 
-The member loses access to the workspace at once, and each CLI of theirs is signed out. An invite link lets them join again. GitHub access doesn't add a removed member again: the login page of that person says "An admin removed you from <organization>".
+The member loses access to the workspace at once, and each CLI of theirs is signed out. The invite links that they made stop working.
+
+A removal is final. Neither an invite link nor GitHub access adds a removed member again: the login page of that person says "An admin removed you from <organization>".
+
+If you removed a member by mistake, [contact support](../resources/support.md).
