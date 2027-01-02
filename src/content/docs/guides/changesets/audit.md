@@ -89,6 +89,8 @@ The panel shows:
 - **Record**: the turn of the Session that the finding rests on, with **See in Transcript**, and the code, with **See in Files**. A finding with no turn, such as a check that no test ran, shows **Open Transcript**, which opens the Session at its start. You see the turn only when you can read that Session.
 - **Related findings**: other findings on the same lines, and under **Same cause**, the other findings that one cause gives, with a sentence that names the cause.
 
+If the finding is wrong, press **Not right** at the top right of it, choose a reason if you want to, then press **Mark not right**. The mark tells Switchbak about the finding. It doesn't change the Verdict. Some findings have no such button: a finding that isn't in the Receipt, such as a Collision or a rule, can't be marked.
+
 The buttons at the top copy a link to the finding and move to the previous or next finding. The link opens the same finding for anyone in your workspace. If a later Audit doesn't report that finding, the page says so.
 
 ### Collisions

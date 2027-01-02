@@ -96,6 +96,11 @@ quotes: Session 1, turn 4. Only a person who can read that Session opens it.
 
 The findings of the Audit are on the [Audit](audit.md) tab, not here.
 
+If a line is wrong, press the thumbs-down button beside it. You can choose a
+reason, then press **Mark not right**. The mark tells Switchbak about the line.
+It doesn't change the Receipt. A line that the page can't match to the Receipt
+has no button, and neither does a Receipt whose text you can't read.
+
 A Changeset with no Receipt says "This Changeset has no Receipt yet". It gets
 one after the Audit of its Sessions. A pull request with no Session gets none.
 

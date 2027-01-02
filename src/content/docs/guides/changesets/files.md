@@ -37,7 +37,7 @@ Each file shows its path, then these tags:
   | Missed         | The Session said it would change this file, and didn't.       |
   | Unresolved     | The Session named this file, and the diff doesn't explain it. |
 
-  Hover the tag for the reason.
+  Hover the tag for the reason. If the scope is wrong, press the thumbs-down button beside it, then **Mark not right**.
 
 - How many findings name the file.
 
